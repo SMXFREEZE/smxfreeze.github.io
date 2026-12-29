@@ -40,7 +40,7 @@ button{background:none;border:0;padding:0}
 :focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:2px}
 ::selection{background:#accbff;color:#0c285c}
 svg{display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:1.2em;height:1.2em}
-header,nav,.tools,footer,.mail,.title,.contact{display:flex;align-items:center}
+header,nav,.tools,footer,.mail,.title{display:flex;align-items:center}
 header{font-size:16px;font-weight:500;letter-spacing:-.025em;color:var(--second);gap:31px}
 nav{gap:26px}
 nav a{position:relative;line-height:2.15}
@@ -86,7 +86,7 @@ h2{font-size:21px;font-weight:660;letter-spacing:-.045em}
 .desc{display:block;color:var(--second);font-size:16px;line-height:1.52;margin-top:2px;text-wrap:pretty}
 .contracts{margin-top:33px}
 .clients{display:flex;align-items:center;gap:30px;margin-top:10px}
-.clients a{display:flex;align-items:center;justify-content:center;min-height:48px}
+.clients>span{display:flex;align-items:center;justify-content:center;min-height:48px}
 .clients img{display:block}
 .clients:before{content:"";order:1;width:1px;height:31px;background:var(--line);opacity:.7}
 .appli{gap:6px;font-size:25px;line-height:1;font-weight:600;letter-spacing:-.065em}
@@ -94,16 +94,41 @@ h2{font-size:21px;font-weight:660;letter-spacing:-.045em}
 .xmovement{order:2}
 .xmovement img{width:66px}
 [data-theme=night] .appli img{filter:invert(1)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
- .clients a{transition:transform .18s ease-out}
- .clients a:hover{transform:translateY(-2px);color:var(--ink)}
-}
 a.item:hover .title svg{transform:translate(2px,-2px);color:var(--accent)}
-footer{gap:26px;flex-wrap:wrap;color:var(--second);font-size:15px;font-weight:500;line-height:1.7;margin-top:clamp(38px,6.5vh,70px)}
-footer a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+footer{margin-top:clamp(38px,6.5vh,70px)}
+:root{--rim:#172e501a;--glass-lip:#ffffffbf;--depth:#1c41621b}
+:root[data-theme=night]{--rim:#e6f2ff21;--glass-lip:#bacbff1c;--depth:#0005}
+footer{--size:32px;gap:2px;width:max-content;max-width:100%;margin-inline-start:-6px}
+footer [data-app]{
+ display:grid;position:relative;place-items:center;width:44px;min-height:44px;
+ flex:none;line-height:1;touch-action:manipulation;outline-offset:4px;border-radius:24%;
+}
+footer .tile{
+ display:block;position:relative;height:var(--size);width:var(--size);border-radius:23%;
+ box-shadow:0 1px 2px #08132926,0 3px 6px -3px #08132933,inset 0 1px 1px #ffffff40;
+}
+footer .tile svg{width:100%;height:100%;stroke:none}
+footer [data-app=github] .tile{background:#1b1c20}
+footer [data-app=linkedin] .tile{background:#0a66c2}
+[data-app=x] .tile{background:#050505}
+footer [data-app]:after{
+ content:attr(aria-label);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);
+ z-index:2;pointer-events:none;opacity:0;white-space:nowrap;
+ font-size:13px;font-weight:510;line-height:1.25;letter-spacing:-.01em;
+ background:var(--ink);color:var(--paper);padding:5px 9px;border-radius:7px;box-shadow:0 2px 5px var(--depth);
+}
+footer [data-app]:focus-visible:after{opacity:1}
+@media(hover:hover) and (pointer:fine){
+ footer [data-app]:hover:after{opacity:1}
+ @media(prefers-reduced-motion:no-preference){
+  footer [data-app]:after{transition:opacity .13s ease-out}
+  footer .tile{transition:transform .21s cubic-bezier(.18,.84,.34,1.14)}
+  footer [data-app]:is(:hover,:focus-visible) .tile{transform:translateY(-3px) scale(1.065)}
+  footer [data-app]:active .tile{transform:scale(.97)}
+ }
+}
+
 .mail{gap:8px;position:relative}
-.contact{gap:4px}
-.contact svg{width:14px}
 #copy{display:grid;place-items:center;width:22px;height:28px}
 #notice{position:absolute;top:100%;right:0;font-size:13px;color:var(--accent)}
 a:hover,button:hover{color:var(--accent);text-decoration-color:currentColor}
@@ -168,7 +193,7 @@ main{margin-top:clamp(54px,9vh,104px)}
  .job-logo{border-radius:9px}
  .role{font-size:15px}
  .dates{font-size:clamp(12px,3.25vw,14px)}
- footer{font-size:clamp(15px,4vw,17px);gap:0 25px;margin-top:clamp(26px,5svh,52px)}
+ footer{margin-top:clamp(26px,5svh,52px)}
  .inner+footer{margin-top:clamp(20px,3.7svh,32px)}
  .mail{flex-basis:100%;gap:0}
  #copy{width:42px;justify-content:center}
@@ -224,6 +249,89 @@ main{margin-top:clamp(54px,9vh,104px)}
  footer,.inner+footer{margin-top:20px}
 }
 body:after{content:"";position:absolute;inset:0;background:var(--paper);z-index:-3}
+
+:is([data-app=cv],[data-app=mail]) .tile{background:none;box-shadow:none;overflow:visible}
+:is([data-app=cv],[data-app=mail]) .tile:after{display:none}
+:is([data-app=cv],[data-app=mail]) img{position:absolute;inset:-12.5%;width:125%;height:125%}
+html:has(#quicklook[open]){overflow:hidden}
+#quicklook{
+ --frame:#e6e7e9;--toolbar:#fafafae8;--pad:16px;
+ padding:0;width:min(890px,94vw);height:min(1170px,91dvh);max-width:none;max-height:none;
+ background:var(--frame);color:var(--ink);box-shadow:0 24px 84px #0005,0 0 0 1px #0003;
+ border:1px solid var(--glass-lip);border-radius:18px;
+ font:14px/1.35 -apple-system,BlinkMacSystemFont,Inter,sans-serif;letter-spacing:0;
+}
+[data-theme=night] #quicklook{--frame:#242529;--toolbar:#37383c}
+#quicklook[open]{display:flex;flex-direction:column}
+#quicklook::backdrop{background:#080d1c4d;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+#quicklook.enlarged{width:100vw;height:100dvh;border-radius:0;border:0}
+.preview-bar,.preview-bar :is(.lights,.zoom-group){display:flex;align-items:center}
+.preview-bar{background:var(--toolbar);border-bottom:1px solid #0002;gap:5px;flex:none;padding:7px 12px 7px 16px}
+.preview-bar :is(a,button){display:grid;place-items:center;width:36px;height:35px;border-radius:9px;color:inherit}
+.preview-bar svg{width:19px;height:19px;stroke-width:1.85}
+.preview-bar :disabled{opacity:.35;cursor:default}
+.preview-bar>:is(a,button):hover,.zoom-group button:enabled:hover{background:var(--rim)}
+#file-name{margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.lights{margin-right:12px}
+.lights button{width:21px}
+.lights svg{border-radius:50%;width:13px;height:13px;padding:1px;color:#5e1a15;box-shadow:inset 0 0 0 1px #0001;background:#ff5f57}
+.lights [data-action=minimize] svg{background:#febc2e;color:#724600}
+.lights [data-action=maximize] svg{background:#28c840;color:#074c14}
+.lights:not(:hover,:focus-within) path{visibility:hidden}
+.zoom-group{margin-right:7px}
+.zoom-group [data-action=fit]{font-size:13px;font-weight:500;width:52px;font-variant-numeric:tabular-nums}
+.page-scroll{overflow:auto;overscroll-behavior:contain;padding:var(--pad);flex:1;outline-offset:-3px}
+.pdf-page{width:100%;position:relative;margin:auto;background:white;box-shadow:0 1px 6px #0004}
+.pdf-page img{display:block;width:100%;pointer-events:none}
+.pdf-page svg{position:absolute;inset:0;width:100%;height:100%;fill:transparent;stroke:none;font-family:Georgia,serif;cursor:text;user-select:text;-webkit-user-select:text}
+.pdf-page ::selection{background:#5094fb50;color:transparent;fill:transparent}
+@media(prefers-reduced-motion:no-preference){
+ #quicklook[open]{animation:launch .25s cubic-bezier(.18,.88,.26,1) both;transform-origin:57% 89%}
+ @keyframes launch{from{opacity:0;transform:translateY(40px) scale(.85)}to{opacity:1;transform:none}}
+}
+@media(max-width:630px){
+ #quicklook{width:98vw;height:min(92dvh,calc((98vw - 12px)*792/612 + 62px));--pad:5px;border-radius:14px}
+ .preview-bar{padding:3px 4px;gap:0}
+ .preview-bar :is(button,a){height:42px;width:36px}
+ .lights,.zoom-group{margin-right:2px}
+ .lights button:not(:first-child){display:none}
+ .lights [data-action=close] svg{width:23px;height:23px;background:var(--rim);color:inherit;padding:3px;stroke-width:1.2}
+ .lights [data-action=close] path{visibility:visible}
+ #file-name{font-size:13px}
+}
+@media(max-width:430px){
+ .zoom-group [data-action=fit]{display:none}
+}
+
+
+#quicklook:not(.compose) :is(.letter,#handoff),#quicklook.compose :is(.page-scroll,.zoom-group,[data-action=open],[data-action=download]){display:none}
+#quicklook.compose:not(.enlarged){width:min(690px,96vw);height:min(490px,87dvh);background:var(--toolbar)}
+#handoff{width:auto;padding:0 11px;gap:7px;display:flex;align-items:center;border-radius:30px;background:#0879eb;color:white;height:31px;font-weight:530;font-size:13px;margin-left:auto;white-space:nowrap}
+#handoff:hover{background:#0669d0}
+#handoff svg{width:17px;height:17px;stroke-width:2}
+.letter{background:white;color:#1c1c1e;display:flex;flex-direction:column;flex:1;min-height:0;padding:0 20px 12px}
+[data-theme=night] .letter{background:#252628;color:white}
+.letter :is(.recipient,label){display:flex;align-items:center;min-height:45px;gap:10px;border-bottom:1px solid var(--rim)}
+.letter :is(label,.recipient)>span{color:var(--second)}
+.letter :is(input,textarea){background:none;resize:none;flex:1;min-width:0;color:inherit;border:none;outline:none;font:inherit;padding:0}
+.letter textarea{font-size:16px;line-height:1.5;min-height:44px;padding-block:16px}
+.letter label:focus-within{border-color:var(--accent)}
+.letter .mail{gap:6px;min-height:0;flex-basis:auto}
+.letter .mail a{padding:3px 8px;border-radius:7px;background:#1882f324;color:var(--accent);font-weight:500}
+.letter #copy{width:31px;min-height:34px}
+.letter #copy svg{width:16px;height:16px}
+.letter #notice{position:static;transform:none;width:auto;max-width:none}
+@media(max-width:630px){
+ .letter{padding-inline:13px}
+ .letter input{font-size:16px}
+ #handoff{margin-right:5px;gap:4px;font-size:12px}
+ .letter .mail{gap:2px}
+ .letter #notice:not(:empty){position:absolute;top:38px;right:0;left:auto;background:var(--paper);padding:5px 8px;border-radius:9px;box-shadow:0 3px 10px var(--depth)}
+}
+@media(max-width:345px){
+ html[lang=fr] #handoff svg{display:none}
+}
+
 </style>
 </head><body>
 <div class="page">
@@ -257,14 +365,148 @@ body:after{content:"";position:absolute;inset:0;background:var(--paper);z-index:
 </button></div>
 </header>
 <main aria-live="polite"></main>
-<footer>
-<div class="mail"><a href="mailto:sami.elfigha@gmail.com">sami.elfigha@gmail.com</a>
-<button type="button" id="copy" aria-label="Copy email"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4.5A1.5 1.5 0 0 0 14 3H5a2 2 0 0 0-2 2v9a1.5 1.5 0 0 0 1.5 1.5H5"/></svg></button><span id="notice" role="status"></span></div>
-<a href="https://github.com/SMXFREEZE">github</a>
-<a href="https://www.linkedin.com/in/samielfigha/">linkedin</a>
-<a class="contact" href="https://smxfreeze.github.io/Sami-El-Figha-Resume.pdf" target="_blank" rel="noopener"><span>résumé</span><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<footer aria-label="Contact">
+<button data-app="mail" aria-haspopup="dialog" aria-controls="quicklook"><span class="tile"><img src="/personal/lake/mail.png" alt=""></span></button>
+<a data-app="github" aria-label="GitHub" href="https://github.com/SMXFREEZE" target="_blank" rel="noopener">
+<span class="tile"><svg viewBox="0 0 60 60"><path fill="white" d="M30 7A23 23 0 0 0 22.7 51.8c1.2.2 1.6-.5 1.6-1.1v-4.3c-6.4 1.4-7.7-3.1-7.7-3.1-1.1-2.7-2.6-3.4-2.6-3.4-2.1-1.5.2-1.4.2-1.4 2.3.2 3.5 2.4 3.5 2.4 2.1 3.5 5.4 2.5 6.7 1.9.2-1.5.8-2.5 1.5-3.1-5.1-.6-10.5-2.6-10.5-11.4 0-2.5.9-4.6 2.4-6.2-.2-.6-1-3 .2-6.2 0 0 1.9-.7 6.3 2.3a22 22 0 0 1 11.4 0c4.4-3 6.3-2.3 6.3-2.3 1.2 3.2.5 5.6.2 6.2 1.5 1.6 2.4 3.7 2.4 6.2 0 8.8-5.4 10.8-10.5 11.4 1 .8 1.6 2.2 1.6 4.3v6.7c0 .6.4 1.3 1.6 1.1A23 23 0 0 0 30 7Z"/></svg></span></a>
+<a data-app="linkedin" aria-label="LinkedIn" href="https://www.linkedin.com/in/samielfigha/" target="_blank" rel="noopener">
+<span class="tile"><svg viewBox="0 0 60 60" fill="white"><g fill="white">
+<circle cx="16" cy="15.5" r="4.9"/><path d="M11.8 23h8.5v26h-8.5zm13.8 0h8.2v3.6h.1q2.6-4.4 8-4.4 9 0 9 11.4V49h-8.6V35q0-5.7-4-5.7-4.3 0-4.3 5.7v14h-8.4Z"/>
+</g></svg></span></a>
+<a data-app="x" href="https://x.com/secondgedeon" target="_blank" rel="noopener" aria-label="X · @secondgedeon">
+<span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path fill="white" d="M3.1 3h5.3l4.7 6.35L18.6 3h1.85l-6.5 7.5L21.1 21h-5.26l-5.2-7.12L4.46 21H2.6l7.17-8.27L3.1 3Zm2.57 1.3L16.5 19.7h2.05L7.72 4.3Z" fill-rule="evenodd"/>
+</svg></span></a>
+<button data-app="cv" aria-haspopup="dialog" aria-controls="quicklook"><span class="tile"><img src="/personal/lake/preview.png" alt=""></span></button>
+
 </footer>
 </div>
+<dialog id="quicklook" aria-labelledby="file-name">
+ <div class="preview-bar">
+  <div class="lights">
+   <button data-action="close" autofocus><svg viewBox="0 0 12 12"><path d="M3 3 9 9M9 3 3 9"/></svg></button>
+   <button data-action="minimize"><svg viewBox="0 0 12 12"><path d="M2 6H10"/></svg></button>
+   <button data-action="maximize"><svg viewBox="0 0 12 12"><path d="M2 2H8L2 8ZM10 10H4L10 4Z" fill="currentColor" stroke="none"/></svg></button>
+  </div>
+  <strong id="file-name">Sami El-Figha.pdf</strong>
+  <div class="zoom-group">
+   <button data-action="out"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6.8 10h6.4"/></svg></button>
+   <button data-action="fit">100%</button>
+   <button data-action="in"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6.8 10h6.4M10 6.8v6.4"/></svg></button>
+  </div>
+  <a data-action="download" href="/Sami-El-Figha-Resume.pdf" download="Sami-El-Figha-Resume.pdf"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg></a>
+  <a data-action="open" href="https://smxfreeze.github.io/Sami-El-Figha-Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 3h7v7M21 3 10 14M11 5H6q-3 0-3 3v10q0 3 3 3h10q3 0 3-3v-5"/></svg></a>
+  <a id="handoff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 2.6 14 21.1l-3.5-7.6L3 10zM10.5 13.5 21 3"/></svg><span>Open in Mail</span></a>
+ </div>
+ <div class="letter">
+  <div class="recipient"><span>To:</span><div class="mail"><a href="mailto:sami.elfigha@gmail.com">sami.elfigha@gmail.com</a>
+<button type="button" id="copy" aria-label="Copy email"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4.5A1.5 1.5 0 0 0 14 3H5a2 2 0 0 0-2 2v9a1.5 1.5 0 0 0 1.5 1.5H5"/></svg></button><span id="notice" role="status"></span></div></div>
+  <label for="subject"><span>Subject:</span><input id="subject" autocomplete="off" maxlength="250"></label>
+  <textarea id="body-text" aria-label="Message"></textarea>
+ </div>
+ <div class="page-scroll" tabindex="0">
+  <div class="pdf-page"><img src="/personal/lake/resume.svg" alt="" draggable="false"><svg viewBox="0 0 612.0 792.0"><text x="217.57" y="41.42" font-size="24.79" textLength="177.62" lengthAdjust="spacingAndGlyphs">Sami El-Figha</text>
+<text x="118.75" y="54.37" font-size="8.97" textLength="67.08" lengthAdjust="spacingAndGlyphs">+1 438-336-3391</text>
+<text x="185.83" y="54.37" font-size="8.97" textLength="5.63" lengthAdjust="spacingAndGlyphs"> |</text>
+<text x="191.45" y="54.37" font-size="8.97" textLength="98.39" lengthAdjust="spacingAndGlyphs"> sami.elfigha@gmail.com</text>
+<text x="289.84" y="54.37" font-size="8.97" textLength="5.59" lengthAdjust="spacingAndGlyphs"> |</text>
+<text x="295.44" y="54.37" font-size="8.97" textLength="110.21" lengthAdjust="spacingAndGlyphs"> github.com/SMXFREEZE</text>
+<text x="405.64" y="54.37" font-size="8.97" textLength="5.62" lengthAdjust="spacingAndGlyphs"> |</text>
+<text x="411.26" y="54.37" font-size="8.97" textLength="80.21" lengthAdjust="spacingAndGlyphs"> smxfreeze.github.io</text>
+<text x="30.24" y="73.49" font-size="11.96" textLength="64.86" lengthAdjust="spacingAndGlyphs">Experience</text>
+<text x="37.44" y="91.92" font-size="9.96" textLength="129.57" lengthAdjust="spacingAndGlyphs">Founding Engineer Intern</text>
+<text x="489.65" y="91.92" font-size="8.97" textLength="93.81" lengthAdjust="spacingAndGlyphs">Jun. 2026 – Present</text>
+<text x="37.44" y="103.88" font-size="8.97" textLength="99.26" lengthAdjust="spacingAndGlyphs">GutGutGoose (YC S’26)</text>
+<text x="507.67" y="103.88" font-size="8.97" textLength="75.78" lengthAdjust="spacingAndGlyphs">San Francisco, CA</text>
+<text x="40.41" y="113.86" font-size="9.96" textLength="5.73" lengthAdjust="spacingAndGlyphs">–</text>
+<text x="46.14" y="113.86" font-size="8.97" textLength="516.25" lengthAdjust="spacingAndGlyphs"> Built and trained machine-learning models on clinical and longitudinal health datasets to predict Parkinson’s risk and broader</text>
+<text x="51.12" y="125.81" font-size="8.97" textLength="454.02" lengthAdjust="spacingAndGlyphs">chronic-disease indicators, owning preprocessing, feature engineering, model selection, and evaluation in Python.</text>
+<text x="40.41" y="137.94" font-size="9.96" textLength="5.73" lengthAdjust="spacingAndGlyphs">–</text>
+<text x="46.14" y="137.94" font-size="8.88" textLength="537.03" lengthAdjust="spacingAndGlyphs"> Developed reproducible training pipelines with cross-validation, class-imbalance handling, calibration, and SHAP-based explainability;</text>
+<text x="51.12" y="149.89" font-size="8.97" textLength="343.32" lengthAdjust="spacingAndGlyphs">packaged inference behind FastAPI endpoints for integration into product workflows.</text>
+<text x="40.41" y="162.01" font-size="9.96" textLength="5.73" lengthAdjust="spacingAndGlyphs">–</text>
+<text x="46.14" y="162.01" font-size="8.97" textLength="528.21" lengthAdjust="spacingAndGlyphs"> Automated model retraining and evaluation workflows with AWS S3, SageMaker, Lambda, and Step Functions, including dataset</text>
+<text x="50.88" y="173.97" font-size="8.97" textLength="318.61" lengthAdjust="spacingAndGlyphs">versioning, scheduled runs, drift checks, and deployment-ready model artifacts.</text>
+<text x="37.44" y="197.22" font-size="9.96" textLength="174.69" lengthAdjust="spacingAndGlyphs">Forward Deployed Engineer Intern</text>
+<text x="477.76" y="197.22" font-size="8.97" textLength="105.70" lengthAdjust="spacingAndGlyphs">Apr. 2026 – Jun. 2026</text>
+<text x="37.44" y="209.17" font-size="8.97" textLength="66.50" lengthAdjust="spacingAndGlyphs">Blaze (YC S’24)</text>
+<text x="466.53" y="209.17" font-size="8.97" textLength="116.62" lengthAdjust="spacingAndGlyphs">San Francisco, CA (Remote)</text>
+<text x="40.41" y="219.65" font-size="9.96" textLength="5.73" lengthAdjust="spacingAndGlyphs">–</text>
+<text x="46.14" y="219.65" font-size="8.93" textLength="535.69" lengthAdjust="spacingAndGlyphs"> Worked directly across product and engineering to ship agentic-finance integrations in TypeScript/Python, including an Agent Brief</text>
+<text x="50.78" y="231.60" font-size="8.97" textLength="450.45" lengthAdjust="spacingAndGlyphs">API listed on agentic.market with x402 payments for autonomous per-request purchasing and service discovery.</text>
+<text x="40.41" y="243.73" font-size="9.96" textLength="5.73" lengthAdjust="spacingAndGlyphs">–</text>
+<text x="46.14" y="243.73" font-size="8.94" textLength="536.80" lengthAdjust="spacingAndGlyphs"> Built cross-border payment workflows that normalized quotes, payment intents, wallet/network metadata, settlement events, retries,</text>
+<text x="51.12" y="255.68" font-size="8.97" textLength="332.71" lengthAdjust="spacingAndGlyphs">idempotency, and webhook state behind typed APIs for agent-driven transactions.</text>
+<text x="40.41" y="267.80" font-size="9.96" textLength="5.73" lengthAdjust="spacingAndGlyphs">–</text>
+<text x="46.14" y="267.80" font-size="8.97" textLength="513.78" lengthAdjust="spacingAndGlyphs"> Created internal automation for partner onboarding, transaction reconciliation, and workflow triage using AWS Lambda, API</text>
+<text x="51.12" y="279.76" font-size="8.94" textLength="530.72" lengthAdjust="spacingAndGlyphs">Gateway, Step Functions, EventBridge, SQS, Bedrock, and CloudWatch; also shipped an agentic content pipeline with FFmpeg and</text>
+<text x="51.12" y="291.71" font-size="8.97" textLength="81.54" lengthAdjust="spacingAndGlyphs">publishing adapters.</text>
+<text x="37.44" y="314.96" font-size="9.96" textLength="170.24" lengthAdjust="spacingAndGlyphs">Backend &amp; AI Engineering Intern</text>
+<text x="478.48" y="314.96" font-size="8.97" textLength="105.00" lengthAdjust="spacingAndGlyphs">Feb. 2026 – Apr. 2026</text>
+<text x="37.44" y="326.92" font-size="8.97" textLength="83.15" lengthAdjust="spacingAndGlyphs">Venu AI (YC W’21)</text>
+<text x="486.88" y="326.92" font-size="8.97" textLength="96.26" lengthAdjust="spacingAndGlyphs">San Jose, CA (Remote)</text>
+<text x="40.41" y="336.90" font-size="9.96" textLength="5.73" lengthAdjust="spacingAndGlyphs">–</text>
+<text x="46.14" y="336.90" font-size="8.88" textLength="535.89" lengthAdjust="spacingAndGlyphs"> Automated end-to-end conference operations with Python, Django, React, Azure Functions, Service Bus, Blob Storage, and Container</text>
+<text x="50.78" y="348.85" font-size="8.97" textLength="350.22" lengthAdjust="spacingAndGlyphs">Apps, replacing manual coordination with event-driven workflows and internal tooling.</text>
+<text x="40.41" y="360.98" font-size="9.96" textLength="5.73" lengthAdjust="spacingAndGlyphs">–</text>
+<text x="46.14" y="360.98" font-size="8.97" textLength="509.71" lengthAdjust="spacingAndGlyphs"> Built LLM-powered personalized outreach and semantic attendee/sponsor matchmaking; instrumented backend services with</text>
+<text x="50.78" y="372.93" font-size="8.97" textLength="401.20" lengthAdjust="spacingAndGlyphs">Application Insights and productionized integrations through Azure APIs and background workers.</text>
+<text x="37.44" y="396.18" font-size="9.96" textLength="136.36" lengthAdjust="spacingAndGlyphs">AI Agent Developer Intern</text>
+<text x="479.96" y="396.18" font-size="8.97" textLength="103.51" lengthAdjust="spacingAndGlyphs">Oct. 2025 – Jan. 2026</text>
+<text x="37.44" y="408.13" font-size="8.97" textLength="57.56" lengthAdjust="spacingAndGlyphs">NeuralSeek AI</text>
+<text x="498.27" y="408.13" font-size="8.97" textLength="84.87" lengthAdjust="spacingAndGlyphs">Miami, FL (Remote)</text>
+<text x="40.41" y="418.61" font-size="9.96" textLength="5.73" lengthAdjust="spacingAndGlyphs">–</text>
+<text x="46.14" y="418.61" font-size="8.91" textLength="537.00" lengthAdjust="spacingAndGlyphs"> Shipped a production AI agent on AWS for the mAIstro Challenge with 100% on-time milestone delivery; designed triage, execution,</text>
+<text x="51.12" y="430.57" font-size="8.97" textLength="259.53" lengthAdjust="spacingAndGlyphs">and review agents with parallel reasoning and fallback handling.</text>
+<text x="40.41" y="442.69" font-size="9.96" textLength="5.73" lengthAdjust="spacingAndGlyphs">–</text>
+<text x="46.14" y="442.69" font-size="8.88" textLength="535.66" lengthAdjust="spacingAndGlyphs"> Reduced average task resolution time by approximately 40% and improved response accuracy by approximately 30% across evaluation</text>
+<text x="51.12" y="454.64" font-size="8.97" textLength="318.31" lengthAdjust="spacingAndGlyphs">benchmarks through iterative prompt, tool-routing, and orchestration changes.</text>
+<text x="30.24" y="471.93" font-size="11.96" textLength="48.94" lengthAdjust="spacingAndGlyphs">Projects</text>
+<text x="37.44" y="492.26" font-size="8.97" textLength="35.11" lengthAdjust="spacingAndGlyphs">OraxAI</text>
+<text x="72.55" y="492.26" font-size="8.97" textLength="5.64" lengthAdjust="spacingAndGlyphs"> |</text>
+<text x="78.19" y="492.26" font-size="8.97" textLength="190.15" lengthAdjust="spacingAndGlyphs"> React, FastAPI, Python, OpenAI API, Docker</text>
+<text x="268.34" y="492.26" font-size="8.97" textLength="6.58" lengthAdjust="spacingAndGlyphs"> |</text>
+<text x="274.92" y="492.26" font-size="8.97" textLength="39.19" lengthAdjust="spacingAndGlyphs"> oraxai.ca</text>
+<text x="490.39" y="492.26" font-size="8.97" textLength="93.07" lengthAdjust="spacingAndGlyphs">Jan. 2026 – Present</text>
+<text x="40.41" y="503.49" font-size="9.96" textLength="5.73" lengthAdjust="spacingAndGlyphs">–</text>
+<text x="46.14" y="503.49" font-size="8.89" textLength="535.69" lengthAdjust="spacingAndGlyphs"> Built an end-to-end AI resume-tailoring platform with ATS scoring, a React frontend, FastAPI services, and LLM workflows; grew to</text>
+<text x="50.66" y="515.44" font-size="8.97" textLength="125.05" lengthAdjust="spacingAndGlyphs">100+ monthly active users and</text>
+<text x="175.71" y="515.44" font-size="8.97" textLength="7.68" lengthAdjust="spacingAndGlyphs"> $</text>
+<text x="183.39" y="515.44" font-size="8.97" textLength="253.89" lengthAdjust="spacingAndGlyphs">2K+ MRR through product iteration and organic distribution.</text>
+<text x="37.44" y="540.58" font-size="8.97" textLength="59.44" lengthAdjust="spacingAndGlyphs">Lyric Engine</text>
+<text x="96.88" y="540.58" font-size="8.97" textLength="5.62" lengthAdjust="spacingAndGlyphs"> |</text>
+<text x="102.50" y="540.58" font-size="8.97" textLength="165.73" lengthAdjust="spacingAndGlyphs"> Python, Llama 3.1, LoRA, Beam Search</text>
+<text x="562.23" y="540.58" font-size="8.97" textLength="21.23" lengthAdjust="spacingAndGlyphs">2025</text>
+<text x="40.41" y="551.81" font-size="9.96" textLength="5.73" lengthAdjust="spacingAndGlyphs">–</text>
+<text x="46.14" y="551.81" font-size="8.97" textLength="534.04" lengthAdjust="spacingAndGlyphs"> Built a phonetic-aware generation system with dual BPE + ARPAbet tokenization, genre-specific LoRA adapters, and constrained</text>
+<text x="51.12" y="563.76" font-size="8.97" textLength="233.96" lengthAdjust="spacingAndGlyphs">beam search for rhyme, syllable count, and emotional arc.</text>
+<text x="30.24" y="581.05" font-size="11.96" textLength="59.47" lengthAdjust="spacingAndGlyphs">Education</text>
+<text x="37.44" y="599.48" font-size="9.96" textLength="114.65" lengthAdjust="spacingAndGlyphs">University of Waterloo</text>
+<text x="487.71" y="599.48" font-size="8.97" textLength="95.75" lengthAdjust="spacingAndGlyphs">Aug. 2026 – Present</text>
+<text x="37.44" y="611.44" font-size="8.97" textLength="117.06" lengthAdjust="spacingAndGlyphs">BASc, Electrical Engineering</text>
+<text x="525.64" y="611.44" font-size="8.97" textLength="56.38" lengthAdjust="spacingAndGlyphs">Waterloo, ON</text>
+<text x="37.44" y="638.27" font-size="9.96" textLength="105.61" lengthAdjust="spacingAndGlyphs">Maisonneuve College</text>
+<text x="480.23" y="638.27" font-size="8.97" textLength="103.25" lengthAdjust="spacingAndGlyphs">Feb. 2024 – Jan. 2026</text>
+<text x="37.44" y="650.23" font-size="8.97" textLength="213.76" lengthAdjust="spacingAndGlyphs">Diploma of College Studies, Pure &amp; Applied Sciences</text>
+<text x="526.98" y="650.23" font-size="8.97" textLength="55.19" lengthAdjust="spacingAndGlyphs">Montreal, QC</text>
+<text x="30.24" y="666.92" font-size="11.96" textLength="90.50" lengthAdjust="spacingAndGlyphs">Technical Skills</text>
+<text x="37.44" y="681.62" font-size="8.97" textLength="51.09" lengthAdjust="spacingAndGlyphs">Languages:</text>
+<text x="88.53" y="681.62" font-size="8.97" textLength="216.01" lengthAdjust="spacingAndGlyphs"> Python, TypeScript, JavaScript, C++, SQL, Verilog</text>
+<text x="37.04" y="692.58" font-size="8.97" textLength="66.41" lengthAdjust="spacingAndGlyphs">AI / Backend:</text>
+<text x="103.45" y="692.58" font-size="8.97" textLength="432.50" lengthAdjust="spacingAndGlyphs"> FastAPI, Django, Node.js, PyTorch, Hugging Face, OpenAI API, Amazon Bedrock, scikit-learn, XGBoost</text>
+<text x="37.44" y="703.54" font-size="8.88" textLength="64.26" lengthAdjust="spacingAndGlyphs">Cloud / Infra:</text>
+<text x="101.70" y="703.54" font-size="8.88" textLength="480.12" lengthAdjust="spacingAndGlyphs"> AWS Lambda, API Gateway, Step Functions, EventBridge, SQS, S3, SageMaker, CloudWatch; Azure Functions, Service</text>
+<text x="37.44" y="714.49" font-size="8.97" textLength="281.85" lengthAdjust="spacingAndGlyphs">Bus, Blob Storage, Container Apps, Application Insights; Docker, Git</text>
+<text x="30.24" y="734.61" font-size="11.96" textLength="133.75" lengthAdjust="spacingAndGlyphs">Awards &amp; Recognition</text>
+<text x="37.44" y="749.80" font-size="8.88" textLength="219.85" lengthAdjust="spacingAndGlyphs">Mathematics Olympiad Finalist – Casablanca, Morocco</text>
+<text x="257.29" y="749.80" font-size="8.97" textLength="5.42" lengthAdjust="spacingAndGlyphs"> |</text>
+<text x="262.71" y="749.80" font-size="8.88" textLength="258.36" lengthAdjust="spacingAndGlyphs"> Pratt &amp; Whitney – AI Integration in Computing Systems (2025)</text>
+<text x="521.07" y="749.80" font-size="8.97" textLength="5.44" lengthAdjust="spacingAndGlyphs"> |</text>
+<text x="526.50" y="749.80" font-size="8.88" textLength="56.65" lengthAdjust="spacingAndGlyphs"> Bombardier –</text>
+<text x="37.11" y="760.76" font-size="8.97" textLength="128.43" lengthAdjust="spacingAndGlyphs">Training &amp; Development (2025)</text></svg></div>
+ </div>
+</dialog>
+
 <div id="lake" aria-hidden="true">
   <img src="/personal/lake/shoreline.webp" alt="">
   <canvas hidden></canvas>
@@ -431,7 +673,8 @@ function render(){
  $('#theme').setAttribute('aria-pressed',root.dataset.theme==='night');
  $('#copy').title=T('Copy email address','Copier l’adresse courriel');
  $('#copy').setAttribute('aria-label',$('#copy').title);
- $('.contact span').textContent=T('résumé','CV');
+ $('[data-app=cv]').setAttribute('aria-label',T('Résumé','CV'));
+ $('[data-app=mail]').setAttribute('aria-label',T('Mail','Courriel'));
  const main=$('main');
  main.className=route==='about'?'':'inner';
  const title=s=>'<h1>'+s+'</h1>';
@@ -446,8 +689,8 @@ function render(){
        <section class="contracts" aria-labelledby="contracts-heading">
          <h2 class="title" id="contracts-heading">${T('contract work','mandats')}</h2>
          <div class="clients">
-           <a class="appli" href="https://applisolutions.com/" aria-label="Appli AI" title="Appli AI"><img src="/personal/lake/appli-mark.svg" alt="">Appli</a>
-           <a class="xmovement" href="https://xmovement.com/" title="X Movement"><img src="/personal/lake/x-movement-logo.webp" alt="X Movement"></a>
+           <span class="appli" role="img" aria-label="Appli AI"><img src="/personal/lake/appli-mark.svg" alt="">Appli</span>
+           <span class="xmovement"><img src="/personal/lake/x-movement-logo.webp" alt="X Movement"></span>
          </div>
        </section>`);
  }else{
@@ -595,6 +838,95 @@ function animateLake(){
   art.addEventListener('load',sync);
 }
 animateLake();
+
+</script>
+<script>
+(()=>{
+ const viewer=$('#quicklook'), resume=$('[data-app=cv]'), mail=$('[data-app=mail]')
+ const subject=$('#subject'), message=$('#body-text'), link=$('#handoff')
+ let opener=resume
+ const to=$('.mail a').href
+ function draft(){
+   const params=[]
+   if(subject.value)params.push('subject='+encodeURIComponent(subject.value))
+   if(message.value)params.push('body='+encodeURIComponent(message.value.replace(/\r?\n/g,'\r\n')))
+   link.href=to+(params.length?'?'+params.join('&'):'')
+ }
+ subject.oninput=message.oninput=draft
+ draft()
+ const sheet=viewer.querySelector('.pdf-page'),port=viewer.querySelector('.page-scroll')
+ const control=name=>viewer.querySelector('[data-action="'+name+'"]')
+ const steps=[.5,.67,.8,1,1.25,1.5,1.75,2,2.5,3,4]
+ let zoom=1,fit=false
+ function resize(next){
+   const w=sheet.offsetWidth,h=sheet.offsetHeight
+   const left=(port.scrollLeft+port.clientWidth/2-sheet.offsetLeft+port.offsetLeft)/w
+   const top=(port.scrollTop+port.clientHeight/2)/h
+   const pad=parseFloat(getComputedStyle(port).paddingTop)*2
+   zoom=fit?Math.min(1,(port.clientHeight-pad)*612/792/(port.clientWidth-pad)):next
+   sheet.style.width=zoom*100+'%'
+   control('fit').textContent=Math.round(zoom*100)+'%'
+   control('out').disabled=zoom<=steps[0]
+   control('in').disabled=zoom>=steps.at(-1)
+   port.scrollLeft=left*sheet.offsetWidth-port.clientWidth/2
+   port.scrollTop=top*sheet.offsetHeight-port.clientHeight/2
+ }
+ function change(plus){
+   fit=false
+   resize(plus?steps.find(x=>x>zoom)??steps.at(-1):steps.findLast(x=>x<zoom)??steps[0])
+ }
+ function label(){
+   const labels={
+    close:T('Close','Fermer'),minimize:T('Minimize','Réduire'),maximize:T('Toggle full screen','Basculer en plein écran'),
+    out:T('Zoom out','Zoom arrière'),in:T('Zoom in','Zoom avant'),fit:T('Fit page / fit width','Ajuster la page ou la largeur'),
+    download:T('Download PDF','Télécharger le PDF'),open:T('Open PDF in new tab','Ouvrir le PDF dans un nouvel onglet')
+   }
+   for(const [k,val] of Object.entries(labels)){
+     control(k).title=val
+     control(k).setAttribute('aria-label',val)
+   }
+   port.setAttribute('aria-label',T('Résumé','CV'))
+   $('#file-name').textContent=opener===mail?T('New Message','Nouveau message'):'Sami El-Figha.pdf'
+   $('.recipient>span').textContent=T('To:','À :')
+   $('.letter label span').textContent=T('Subject:','Objet :')
+   $('#handoff span').textContent=T('Open in Mail','Ouvrir dans Mail')
+   message.placeholder=T('Write a message…','Écrire un message…')
+ }
+ control('close').onclick=()=>viewer.close()
+ control('minimize').onclick=()=>viewer.close('minimize')
+ control('maximize').onclick=()=>viewer.classList.toggle('enlarged')
+ control('out').onclick=()=>change(false)
+ control('in').onclick=()=>change(true)
+ control('fit').onclick=()=>{fit=!fit;resize(1)}
+ sheet.ondblclick=()=>{fit=false;resize(zoom>1?1:1.75)}
+ viewer.onclick=e=>{
+   if(e.target!==viewer)return
+   const b=viewer.getBoundingClientRect()
+   if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)viewer.close()
+ }
+ viewer.onclose=()=>{
+   if(viewer.returnValue!=='minimize'){
+     viewer.classList.remove('enlarged')
+     zoom=1;fit=false
+     sheet.style.width='100%'
+     port.scrollTo(0,0)
+   }
+   opener.focus({preventScroll:true})
+ }
+ new ResizeObserver(()=>{if(viewer.open&&opener===resume&&fit)resize(1)}).observe(port)
+ function launch(button){
+   if(opener!==button)viewer.classList.remove('enlarged')
+   opener=button
+   viewer.classList.toggle('compose',button===mail)
+   label()
+   viewer.returnValue=''
+   viewer.showModal()
+   if(opener===resume)resize(zoom)
+   else if(matchMedia('(pointer:fine)').matches)(subject.value?message:subject).focus()
+ }
+ resume.onclick=()=>launch(resume)
+ mail.onclick=()=>launch(mail)
+})()
 
 </script>
 </body>
