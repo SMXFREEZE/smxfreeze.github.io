@@ -113,8 +113,8 @@ a:hover,button:hover{color:var(--accent);text-decoration-color:currentColor}
 .job:is(:hover,:focus-visible) h2{color:var(--accent)}
 .job-logo{display:block;align-self:start;margin-top:2px;grid-row:1/3;width:var(--logo);height:var(--logo);border-radius:11px;box-shadow:0 0 0 1px #0d254313}
 .job-logo.phy{background:white;padding:5px}
-.job h2{display:flex;align-items:center;gap:10px;font-size:19px;line-height:1.3;font-weight:660;letter-spacing:-.04em}
-.batch{font-size:11px;line-height:1.5;font-weight:560;letter-spacing:.02em;color:var(--second);border:1px solid color-mix(in srgb,var(--line) 58%,transparent);padding:0 5px;border-radius:5px;white-space:nowrap}
+.job h2{display:flex;align-items:center;gap:8px;font-size:19px;line-height:1.3;font-weight:660;letter-spacing:-.04em}
+.batch{flex:none;width:17px;height:17px;stroke:none;border-radius:3px}
 .role{grid-column:2/-1;grid-row:2;font-size:16px;line-height:1.4;color:var(--second);text-wrap:pretty}
 .dates{font-size:14px;letter-spacing:-.015em;font-weight:455;line-height:1.5;color:var(--second);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:9px;white-space:nowrap}
 @media(min-width:731px){
@@ -142,7 +142,8 @@ main{margin-top:35px}
 h2{font-size:19px}
 .timeline{--logo:38px;--space:25px}
 .job{column-gap:14px}
-.job h2{font-size:18px;gap:8px}
+.job h2{font-size:18px;gap:7px}
+.batch{width:16px;height:16px}
 .job-logo{border-radius:9px}
 .role{font-size:15px}
 .dates{font-size:13px}
@@ -349,6 +350,11 @@ const destinations={
   blaze:'https://blaze.money/',
   venu:'https://www.venu3d.com/'
 };
+const ycBadge=batch=>`<svg class="batch" role="img" aria-label="Y Combinator ${batch}" viewBox="0 0 48 48">
+  <title>Y Combinator · ${batch}</title>
+  <path d="M47.9985 47.9994H0V8.61853e-07H47.9985V47.9994Z" fill="#FF6600"/>
+  <path d="M13.9012 11.7843H17.6595L22.4961 21.5325C23.203 22.9836 23.7984 24.3976 23.7984 24.3976C23.7984 24.3976 24.4313 23.021 25.175 21.5325L30.0868 11.7843H33.5843L25.2865 27.3746V37.309H22.1244V27.1884L13.9012 11.7843Z" fill="white"/>
+</svg>`;
 const jobs=[
  {name:'gutgutgoose',logo:'/personal/experience/logos/gutgutgoose.webp',batch:'S26',
   role:['founding engineer','ingénieur en intelligence artificielle'],dates:['jun 2026 – present','juin 2026 – aujourd’hui']},
@@ -405,7 +411,7 @@ function render(){
    main.innerHTML=title(labels[route])+'<ol class="timeline">'+jobs.map(job=>`
      <li><a class="job" href="${destinations[job.name]}" target="_blank" rel="noopener">
        <img class="job-logo${job.name==='phydata'?' phy':''}" src="${job.logo}" alt="">
-       <h2>${job.name}${job.batch?'<span class="batch">YC '+job.batch+'</span>':''}</h2>
+       <h2>${job.name}${job.batch?ycBadge(job.batch):''}</h2>
        <p class="role">${T(...job.role)}</p>
        <span class="dates">${T(...job.dates)}</span>
      </a></li>`).join('')+'</ol>';
