@@ -71,7 +71,6 @@ nav a[aria-current]:after{content:"";position:absolute;bottom:2px;left:0;right:0
 main{margin-top:clamp(36px,5.4vh,76px)}
 h1,h2,p{margin:0}
 h1{font-size:clamp(54px,6vw,78px);letter-spacing:-.066em;font-weight:735;line-height:1.08;margin-left:-.046em;margin-bottom:24px}
-h1 span{color:var(--accent)}
 .intro{max-width:670px;text-wrap:pretty}
 .intro p+p{margin-top:14px}
 .mark{white-space:nowrap;font-weight:620;padding:0 .15em .04em;border-radius:3px;background:linear-gradient(transparent 29%,var(--uw) 29%)}
@@ -393,7 +392,7 @@ function render(){
  $('.contact span').textContent=T('résumé','CV');
  const main=$('main');
  main.className=route==='about'?'':'inner';
- const title=s=>'<h1>'+s+'<span>.</span></h1>';
+ const title=s=>'<h1>'+s+'</h1>';
  document.title='Sami El-Figha · '+labels[route];
  if(route==='about'){
    main.innerHTML=title('sami el-figha')+'<div class="intro">'+intro[+fr()]+'</div>';
