@@ -1,460 +1,545 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sami El-Figha · Electrical Engineering at Waterloo</title>
+<meta name="description" content="Sami El-Figha studies electrical engineering at Waterloo. Founding engineer at GutGutGoose and founder of phydata. Research and work at GutGutGoose Labs, phydata and OraxAI.">
+<link rel="canonical" href="https://smxfreeze.github.io/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/personal/lake/inter.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="Sami El-Figha · Electrical Engineering at Waterloo">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://smxfreeze.github.io/">
+<meta property="og:description" content="Founding engineer at GutGutGoose and founder of phydata. Research, projects and experience.">
+<meta property="og:image" content="https://smxfreeze.github.io/personal/lake/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sami El-Figha’s portfolio, illustrated with a blue lakeshore and a Canada goose.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://smxfreeze.github.io/personal/lake/preview.jpg">
+<link rel="icon" href="/personal/brand/favicon.svg">
 <script>
-      {
-        // Capture scroll and hash before native restoration.
-        const navigationType = performance.getEntriesByType("navigation")[0]?.type
-        const isReload = navigationType === "reload"
-
-        history.scrollRestoration = isReload ? "manual" : "auto"
-
-        const supportedHashes = [
-          "#hero",
-          "#manifesto",
-          "#parcours",
-          "#toolkit",
-          "#projects",
-          "#contact",
-        ]
-
-        const initialHash = supportedHashes.includes(location.hash) ? location.hash : null
-
-        // Strip the fragment before any element carries that id.
-        if (initialHash) {
-          history.replaceState(null, "", location.pathname + location.search)
-        }
-
-        let homeLoaderShown = false
-        let storedScroll = 0
-        let storedTheme = "cream"
-        let hasIncomingTransition = false
-
-        try {
-          homeLoaderShown = sessionStorage.getItem("homeLoaderShown") === "true"
-          storedScroll = Math.max(0, Number(sessionStorage.getItem("homeScrollOffset")) || 0)
-          storedTheme = sessionStorage.getItem("homeScrollTheme") === "dark" ? "dark" : "cream"
-          hasIncomingTransition = sessionStorage.getItem("pageTransitionPending") === "true"
-        } catch (error) {
-          // Without sessionStorage the default flow still works
-        }
-
-        const initialScroll = isReload && !initialHash ? storedScroll : 0
-
-        window.__homeScrollIntent = {
-          hash: initialHash,
-          offset: initialScroll,
-        }
-
-        // Decide before first paint; the shared browser policy applies the same
-        // Instagram check when the page modules load.
-        const shouldShowHomeLoader = !homeLoaderShown && !/Instagram/i.test(navigator.userAgent)
-        const hasScrollToRestore = initialHash !== null || initialScroll > 0
-
-        // Avoid stacking the restore cover with an incoming transition.
-        const shouldCoverRestore =
-          !shouldShowHomeLoader && hasScrollToRestore && !hasIncomingTransition
-
-        document.documentElement.dataset.homeLoaderState = shouldShowHomeLoader
-          ? "pending"
-          : shouldCoverRestore
-            ? "restoring"
-            : "skipped"
-
-        if (shouldCoverRestore) {
-          document.documentElement.dataset.homeLoaderTheme = storedTheme
-        }
-
-        if (shouldShowHomeLoader) {
-          try {
-            sessionStorage.setItem("homeLoaderShown", "true")
-          } catch (error) {
-            // The loader will simply show again
-          }
-        }
-      }
-    </script>
-
-
-
-
-<link href="/personal/brand/favicon.svg" rel="icon" type="image/svg+xml"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="Sami El-Figha · Electrical Engineering at Waterloo. Engineering experience at GutGutGoose (YC S26), Blaze (YC S24), Venu AI (YC W21) and NeuralSeek AI. Founder of OraxAI." data-i18n-attr="content:home.description" name="description"/>
-<title data-i18n="home.title">Sami El-Figha · Electrical Engineering · Software &amp; AI</title>
-<link href="https://smxfreeze.github.io/" rel="canonical"/>
-<meta content="Sami El-Figha · Electrical Engineering · Software &amp; AI" property="og:title"/>
-<meta content="Sami El-Figha · Electrical Engineering at Waterloo. Engineering experience at GutGutGoose (YC S26), Blaze (YC S24), Venu AI (YC W21) and NeuralSeek AI. Founder of OraxAI." data-i18n-attr="content:home.description" property="og:description"/>
-<meta content="website" property="og:type"/>
-<meta content="https://smxfreeze.github.io/" property="og:url"/>
-<meta content="https://smxfreeze.github.io/og/sami-el-figha.jpg" property="og:image"/>
-<meta content="1200" property="og:image:width"/>
-<meta content="630" property="og:image:height"/><meta content="image/jpeg" property="og:image:type"/><meta content="Sami El-Figha" property="og:site_name"/><meta content="summary_large_image" name="twitter:card"/><meta content="https://smxfreeze.github.io/og/sami-el-figha.jpg" name="twitter:image"/>
-<meta content="Sami El-Figha · Portfolio" data-i18n-attr="content:home.imageAlt" property="og:image:alt"/>
-<script crossorigin="" src="/assets/home-Y5hht4vi.js?v=4856a5835d" type="module"></script>
-<link crossorigin="" href="/assets/chunk-Deb1DmFP.js" rel="modulepreload"/>
-<link crossorigin="" href="/assets/setupCrossPageTransitions-CltNm_Hf.js?v=aaff9bf2aa" rel="modulepreload"/>
-<link crossorigin="" href="/assets/Observer-C5OqvjuH.js" rel="modulepreload"/>
-<link crossorigin="" href="/assets/ScrollTrigger-Or8JzwiZ.js" rel="modulepreload"/>
-<link crossorigin="" href="/assets/setupHeaderVisibility-D-FHk4jp.js?v=55df1a2c7d" rel="modulepreload"/>
-<link crossorigin="" href="/assets/three.module-fBMLdKIM.js" rel="modulepreload"/>
-<link crossorigin="" href="/assets/setupCrossPageTransitions-D60GSfRM.css" rel="stylesheet"/>
-<link crossorigin="" href="/assets/setupHeaderVisibility-fOJvfYOR.css" rel="stylesheet"/>
-<link crossorigin="" href="/assets/home-BJ-xnR8D.css?v=61ec4d3db3" rel="stylesheet"/>
-<link href="/personal/experience.css?v=5f2b426e27" rel="stylesheet"/><link href="/personal/loader.css?v=8b74624379" rel="stylesheet"/><link href="/personal/theme.css?v=a4767aeaf8" rel="stylesheet"/><meta content="#101c30" name="theme-color"/></head>
-<body>
-
-<div aria-label="Loading the page" class="home-loader" data-i18n-attr="aria-label:home.loaderLabel" role="status">
-<div aria-hidden="true" class="home-loader__stage"></div>
-<div aria-hidden="true" class="home-loader__lockup"><svg aria-hidden="true" class="home-loader__glass" fill="none" viewBox="-1.095 -0.5675 2.19 1.135"><defs><path d="M-0.9100 0.3825 L-0.3711 0.3825 L-0.3613 0.3819 L-0.3517 0.3799 L-0.3424 0.3768 L-0.3336 0.3725 L-0.3254 0.3670 L-0.3180 0.3605 L-0.2020 0.2445 L-0.1955 0.2371 L-0.1900 0.2289 L-0.1857 0.2201 L-0.1826 0.2109 L-0.1806 0.2012 L-0.1800 0.1914 L-0.1800 0.1436 L-0.1806 0.1338 L-0.1826 0.1241 L-0.1857 0.1149 L-0.1900 0.1061 L-0.1955 0.0979 L-0.2020 0.0905 L-0.3180 -0.0255 L-0.3254 -0.0320 L-0.3336 -0.0374 L-0.3424 -0.0418 L-0.3517 -0.0449 L-0.3613 -0.0469 L-0.3711 -0.0475 L-0.6689 -0.0475 L-0.6787 -0.0481 L-0.6884 -0.0501 L-0.6976 -0.0532 L-0.7064 -0.0575 L-0.7146 -0.0630 L-0.7220 -0.0695 L-0.8380 -0.1855 L-0.8445 -0.1929 L-0.8499 -0.2011 L-0.8543 -0.2099 L-0.8574 -0.2192 L-0.8594 -0.2288 L-0.8600 -0.2386 L-0.8600 -0.2864 L-0.8594 -0.2962 L-0.8574 -0.3059 L-0.8543 -0.3151 L-0.8499 -0.3239 L-0.8445 -0.3321 L-0.8380 -0.3395 L-0.7220 -0.4555 L-0.7146 -0.4620 L-0.7064 -0.4674 L-0.6976 -0.4718 L-0.6884 -0.4749 L-0.6787 -0.4769 L-0.6689 -0.4775 L-0.3011 -0.4775 L-0.2913 -0.4769 L-0.2817 -0.4749 L-0.2724 -0.4718 L-0.2636 -0.4674 L-0.2554 -0.4620 L-0.2480 -0.4555 L0.1380 -0.0695 L0.1454 -0.0630 L0.1536 -0.0575 L0.1624 -0.0532 L0.1716 -0.0501 L0.1813 -0.0481 L0.1911 -0.0475 L0.8050 -0.0475 L0.8244 -0.0501 L0.8425 -0.0575 L0.8580 -0.0695 L0.8700 -0.0850 L0.8774 -0.1031 L0.8800 -0.1225 L0.8800 -0.2864 L0.8794 -0.2962 L0.8774 -0.3059 L0.8743 -0.3151 L0.8700 -0.3239 L0.8645 -0.3321 L0.8580 -0.3395 L0.7420 -0.4555 L0.7346 -0.4620 L0.7264 -0.4674 L0.7176 -0.4718 L0.7084 -0.4749 L0.6987 -0.4769 L0.6889 -0.4775 L0.3511 -0.4775 L0.3413 -0.4769 L0.3317 -0.4749 L0.3224 -0.4718 L0.3136 -0.4674 L0.3054 -0.4620 L0.2980 -0.4555 L0.1820 -0.3395 L0.1755 -0.3321 L0.1701 -0.3239 L0.1657 -0.3151 L0.1626 -0.3059 L0.1606 -0.2962 L0.1600 -0.2864 L0.1600 0.1914 L0.1606 0.2012 L0.1626 0.2109 L0.1657 0.2201 L0.1701 0.2289 L0.1755 0.2371 L0.1820 0.2445 L0.2980 0.3605 L0.3054 0.3670 L0.3136 0.3725 L0.3224 0.3768 L0.3317 0.3799 L0.3413 0.3819 L0.3511 0.3825 L0.9100 0.3825" id="sef-trace" pathLength="1"/><linearGradient gradientUnits="userSpaceOnUse" id="sef-rim-light" x1="0" x2="0" y1="-0.55" y2="0.55"><stop offset="0" stop-color="#96e1cd" stop-opacity="0.82"/><stop offset="1" stop-color="#96e1cd" stop-opacity="0.6"/></linearGradient><mask id="sef-body" maskUnits="userSpaceOnUse" x="-1.095" y="-0.5675" width="2.19" height="1.135"><use href="#sef-trace" stroke="#fff" stroke-linejoin="round" stroke-width="0.14"/><circle cx="-0.91" cy="0.3825" r="0.165" fill="#fff"/><circle cx="0.91" cy="0.3825" r="0.165" fill="#fff"/><circle cx="-0.91" cy="0.3825" r="0.068" fill="#000"/><circle cx="0.91" cy="0.3825" r="0.068" fill="#000"/></mask><mask id="sef-bevel" maskUnits="userSpaceOnUse" x="-1.095" y="-0.5675" width="2.19" height="1.135"><use href="#sef-trace" stroke="#fff" stroke-linejoin="round" stroke-width="0.14"/><circle cx="-0.91" cy="0.3825" r="0.165" fill="#fff"/><circle cx="0.91" cy="0.3825" r="0.165" fill="#fff"/><use href="#sef-trace" stroke="#000" stroke-linejoin="round" stroke-width="0.076"/><circle cx="-0.91" cy="0.3825" r="0.133" fill="#000"/><circle cx="0.91" cy="0.3825" r="0.133" fill="#000"/><circle cx="-0.91" cy="0.3825" r="0.1" fill="#fff"/><circle cx="0.91" cy="0.3825" r="0.1" fill="#fff"/><circle cx="-0.91" cy="0.3825" r="0.068" fill="#000"/><circle cx="0.91" cy="0.3825" r="0.068" fill="#000"/></mask><mask id="sef-rim" maskUnits="userSpaceOnUse" x="-1.095" y="-0.5675" width="2.19" height="1.135"><use href="#sef-trace" stroke="#fff" stroke-linejoin="round" stroke-width="0.14"/><circle cx="-0.91" cy="0.3825" r="0.165" fill="#fff"/><circle cx="0.91" cy="0.3825" r="0.165" fill="#fff"/><use href="#sef-trace" stroke="#000" stroke-linejoin="round" stroke-width="0.112"/><circle cx="-0.91" cy="0.3825" r="0.151" fill="#000"/><circle cx="0.91" cy="0.3825" r="0.151" fill="#000"/><circle cx="-0.91" cy="0.3825" r="0.082" fill="#fff"/><circle cx="0.91" cy="0.3825" r="0.082" fill="#fff"/><circle cx="-0.91" cy="0.3825" r="0.068" fill="#000"/><circle cx="0.91" cy="0.3825" r="0.068" fill="#000"/></mask></defs><rect x="-1.095" y="-0.5675" width="2.19" height="1.135" fill="#a8e6b8" fill-opacity="0.26" mask="url(#sef-body)"/><rect x="-1.095" y="-0.5675" width="2.19" height="1.135" fill="#8fd2de" fill-opacity="0.28" mask="url(#sef-bevel)"/><rect x="-1.095" y="-0.5675" width="2.19" height="1.135" fill="url(#sef-rim-light)" mask="url(#sef-rim)"/></svg><svg aria-hidden="true" class="home-loader__halo" fill="none" viewBox="-1.095 -0.5675 2.19 1.135"><g stroke="#c4f7f0" stroke-linejoin="round"><use href="#sef-trace" stroke-width="0.14"/><circle cx="-0.91" cy="0.3825" r="0.1165" stroke-width="0.097"/><circle cx="0.91" cy="0.3825" r="0.1165" stroke-width="0.097"/></g></svg><svg aria-hidden="true" class="home-loader__mark" fill="none" viewBox="-1.095 -0.5675 2.19 1.135"><defs><linearGradient gradientUnits="userSpaceOnUse" id="sef-light" x1="-0.91" x2="0.91" y1="0" y2="0"><stop offset="0" stop-color="#f6fbff"/><stop offset="0.55" stop-color="#d4f5f2"/><stop offset="1" stop-color="#8eeadf"/></linearGradient><filter height="400%" id="sef-glow" width="400%" x="-150%" y="-150%"><feGaussianBlur stdDeviation="0.04"/></filter></defs><g stroke="url(#sef-light)"><path class="home-loader__current" d="M-0.9100 0.3825 L-0.3711 0.3825 L-0.3613 0.3819 L-0.3517 0.3799 L-0.3424 0.3768 L-0.3336 0.3725 L-0.3254 0.3670 L-0.3180 0.3605 L-0.2020 0.2445 L-0.1955 0.2371 L-0.1900 0.2289 L-0.1857 0.2201 L-0.1826 0.2109 L-0.1806 0.2012 L-0.1800 0.1914 L-0.1800 0.1436 L-0.1806 0.1338 L-0.1826 0.1241 L-0.1857 0.1149 L-0.1900 0.1061 L-0.1955 0.0979 L-0.2020 0.0905 L-0.3180 -0.0255 L-0.3254 -0.0320 L-0.3336 -0.0374 L-0.3424 -0.0418 L-0.3517 -0.0449 L-0.3613 -0.0469 L-0.3711 -0.0475 L-0.6689 -0.0475 L-0.6787 -0.0481 L-0.6884 -0.0501 L-0.6976 -0.0532 L-0.7064 -0.0575 L-0.7146 -0.0630 L-0.7220 -0.0695 L-0.8380 -0.1855 L-0.8445 -0.1929 L-0.8499 -0.2011 L-0.8543 -0.2099 L-0.8574 -0.2192 L-0.8594 -0.2288 L-0.8600 -0.2386 L-0.8600 -0.2864 L-0.8594 -0.2962 L-0.8574 -0.3059 L-0.8543 -0.3151 L-0.8499 -0.3239 L-0.8445 -0.3321 L-0.8380 -0.3395 L-0.7220 -0.4555 L-0.7146 -0.4620 L-0.7064 -0.4674 L-0.6976 -0.4718 L-0.6884 -0.4749 L-0.6787 -0.4769 L-0.6689 -0.4775 L-0.3011 -0.4775 L-0.2913 -0.4769 L-0.2817 -0.4749 L-0.2724 -0.4718 L-0.2636 -0.4674 L-0.2554 -0.4620 L-0.2480 -0.4555 L0.1380 -0.0695 L0.1454 -0.0630 L0.1536 -0.0575 L0.1624 -0.0532 L0.1716 -0.0501 L0.1813 -0.0481 L0.1911 -0.0475 L0.8050 -0.0475 L0.8244 -0.0501 L0.8425 -0.0575 L0.8580 -0.0695 L0.8700 -0.0850 L0.8774 -0.1031 L0.8800 -0.1225 L0.8800 -0.2864 L0.8794 -0.2962 L0.8774 -0.3059 L0.8743 -0.3151 L0.8700 -0.3239 L0.8645 -0.3321 L0.8580 -0.3395 L0.7420 -0.4555 L0.7346 -0.4620 L0.7264 -0.4674 L0.7176 -0.4718 L0.7084 -0.4749 L0.6987 -0.4769 L0.6889 -0.4775 L0.3511 -0.4775 L0.3413 -0.4769 L0.3317 -0.4749 L0.3224 -0.4718 L0.3136 -0.4674 L0.3054 -0.4620 L0.2980 -0.4555 L0.1820 -0.3395 L0.1755 -0.3321 L0.1701 -0.3239 L0.1657 -0.3151 L0.1626 -0.3059 L0.1606 -0.2962 L0.1600 -0.2864 L0.1600 0.1914 L0.1606 0.2012 L0.1626 0.2109 L0.1657 0.2201 L0.1701 0.2289 L0.1755 0.2371 L0.1820 0.2445 L0.2980 0.3605 L0.3054 0.3670 L0.3136 0.3725 L0.3224 0.3768 L0.3317 0.3799 L0.3413 0.3819 L0.3511 0.3825 L0.9100 0.3825" pathLength="1" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.082"/><circle class="home-loader__pad home-loader__pad--a" cx="-0.91" cy="0.3825" r="0.1165" stroke-width="0.055"/><circle class="home-loader__pad home-loader__pad--b" cx="0.91" cy="0.3825" r="0.1165" stroke-width="0.055"/></g><use class="home-loader__sweep" href="#sef-trace" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.082"/><g class="home-loader__spark"><circle fill="#c4f7f0" filter="url(#sef-glow)" r="0.09"/><circle fill="#ffffff" r="0.034"/></g></svg></div>
-<p aria-hidden="true" class="home-loader__count">00</p><script>
-// The loader is the hero's own frame before it wakes: the same cobalt field, and the "se" mark as
-// the hero's glass, front on, where the 3D logo will stand. Loading is light running through the
-// glass from the left pad; when it reaches the right pad that pad lights and a pulse runs the
-// trace once; then the light drains, leaving the glass as the hero shows it, and the frame
-// dissolves into the live scene. Inline, so it runs at the first parse instead of waiting behind
-// the page's modules; the home bundle reports progress and asks for each beat through
-// window.__sefLoader. Every beat after the fill is a CSS transition on opacity or transform, so
-// it stays smooth while the hero's first frames keep the main thread busy.
-(() => {
-const html = document.documentElement;
-const root = document.querySelector('.home-loader');
-const api = window.__sefLoader = { progress() {}, finish: () => Promise.resolve(), open: () => Promise.resolve() };
-// only for a real first load: a restored visit shows the loader's cover without running it
-if (!root || html.dataset.homeLoaderState !== 'pending') return;
-const current = root.querySelector('.home-loader__current');
-const spark = root.querySelector('.home-loader__spark');
-const count = root.querySelector('.home-loader__count');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const wait = ms => new Promise(done => setTimeout(done, ms));
-const length = current.getTotalLength();
-// the trace runs pad centre to pad centre; the light starts and stops at the rings instead
-const edge = 0.165 / length, span = 1 - 2 * edge;
-let target = 0, shown = 0, last = -1, landing = null, landed = null, live = true, lit = false, then = performance.now();
-const started = then;
-
-const tick = now => {
-  const dt = Math.min(0.05, Math.max(0, now - then) / 1000); then = now;
-  if (landing) {
-    // the last stretch is timed, so the light reaches the far pad exactly when the page is ready
-    const t = Math.min(1, Math.max(0, now - landing.at) / landing.ms);
-    shown = landing.from + (1 - landing.from) * (1 - Math.pow(1 - t, 3));
-    if (t >= 1) { shown = 1; live = false; }
-  } else {
-    // alive from the first frame: a creep that keeps easing forward (never stopping, never
-    // racing ahead) until the real progress overtakes it; then chase that, smoothly
-    const creep = 0.42 * (1 - Math.exp(-(now - started) / 2400));
-    shown += (Math.max(target, creep) - shown) * (1 - Math.exp(-5 * dt));
-  }
-  current.style.strokeDasharray = `0 ${edge} ${span * shown} 2`;
-  const p = current.getPointAtLength(length * (edge + span * shown));
-  spark.setAttribute('transform', `translate(${p.x} ${p.y})`);
-  if (!lit && shown > 0.003) { lit = true; root.classList.add('is-live'); }
-  const v = Math.round(shown * 100);
-  if (v !== last) { last = v; count.textContent = String(v).padStart(2, '0'); }
-  if (live) requestAnimationFrame(tick); else landed();
-};
-requestAnimationFrame(tick);
-
-api.progress = value => { target = Math.max(target, Math.min(0.9, value)); };
-// the page is ready: land the light over `seconds`, light the far pad, run the pulse, drain
-api.finish = async seconds => {
-  await new Promise(done => { landed = done; landing = { at: performance.now(), from: shown, ms: Math.max(350, seconds * 1000) }; });
-  root.classList.add('is-arrived');
-  await wait(reduced ? 0 : 460);
-  root.classList.add('is-settled');
-};
-// the frame dissolves into the hero behind it
-api.open = async () => {
-  root.classList.add('is-opening');
-  await wait(reduced ? 240 : 620);
-};
-})();
-</script></div>
-
-<script>
-      try {
-        if (sessionStorage.getItem("pageTransitionPending") === "true") {
-          const storedColor = sessionStorage.getItem("pageTransitionColor")
-          const color = storedColor === "dark" ? "dark" : "cream"
-
-          const transition = document.createElement("div")
-
-          transition.classList.add("page-transition", `page-transition--${color}`)
-
-          transition.setAttribute("aria-hidden", "true")
-          document.body.prepend(transition)
-        }
-      } catch {
-        // Page transitions still work when the in-app browser disables storage.
-      }
-    </script>
-
-<header class="site-header"></header>
-<nav aria-label="Section navigation" class="scroll-indicator" data-i18n-attr="aria-label:home.sectionNavigationLabel">
-<a aria-current="location" aria-label="Hero" class="scroll-indicator__item is-active" href="#hero">
-<span aria-hidden="true" class="scroll-indicator__bar"></span>
+try{document.documentElement.dataset.theme=localStorage.getItem('se:theme')||'day';document.documentElement.lang=localStorage.getItem('se:lang')||'en'}catch{}
+</script>
+<style>
+@font-face{font-family:Inter;src:url(/personal/lake/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+:root{--paper:#fafbfc;--ink:#171b23;--second:#424853;--accent:#1f57dc;--line:#c0c6cf;--grid:#5175ac25;--uw:#ffdf788a;--gg:#dbf56785;color-scheme:light}
+:root[data-theme=night]{--paper:#0e1421;--ink:#eff4ff;--second:#bcc9e1;--accent:#87acff;--grid:#9ebce729;--line:#50617e;--uw:#705920;--gg:#465723;color-scheme:dark}
+body{margin:0;min-height:100vh;min-height:100svh;background:var(--paper);color:var(--ink);font:450 18px/1.58 Inter,Arial,sans-serif;letter-spacing:-.026em;position:relative;isolation:isolate}
+body:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(var(--grid) .8px,transparent 1px) center top/10px 10px;mask-image:linear-gradient(90deg,black,transparent calc(50% - 245px),transparent calc(50% + 245px),black)}
+#lake{position:absolute;bottom:0;width:100%;height:min(33.34vw,550px);z-index:-1;overflow:hidden;mix-blend-mode:multiply;mask-image:linear-gradient(transparent,#000 25%);pointer-events:none}
+#lake img,#lake canvas{position:absolute;inset:0;width:100%;height:100%}
+[data-theme=night] #lake{filter:invert(1) hue-rotate(180deg) brightness(1.5);mix-blend-mode:screen}
+.page{max-width:704px;width:calc(100% - 72px);margin:auto;padding:clamp(30px,5.4vh,70px) 0 min(15vw,250px)}
+a,button{font:inherit;color:inherit;letter-spacing:inherit;text-decoration:none;cursor:pointer}
+button{background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:2px}
+::selection{background:#accbff;color:#0c285c}
+svg{display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:1.2em;height:1.2em}
+header,nav,.tools,footer,.mail,.title,.contact{display:flex;align-items:center}
+header{font-size:16px;font-weight:500;letter-spacing:-.025em;color:var(--second);gap:31px}
+nav{gap:26px}
+nav a{position:relative;line-height:2.15}
+nav a[aria-current]{color:var(--ink)}
+nav a[aria-current]:after{content:"";position:absolute;bottom:2px;left:0;right:0;height:2px;background:var(--accent);border-radius:2px}
+.brand{--wire:#205df5;--halo:#205df5a6;--power:3px;flex:none;width:43px}
+[data-theme=night] .brand{--wire:#6aa6ff;--halo:#6aa6ffb0;--power:4px}
+.brand svg{width:100%;height:auto;overflow:visible;stroke:none;filter:drop-shadow(0 0 var(--power) var(--halo))}
+.brand:hover,.brand:focus-visible{--power:5px;--halo:var(--wire)}
+.current,.terminal{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .current{stroke-dasharray:var(--len) 1.5;animation:current 4.6s linear infinite}
+ .terminal{animation:terminal 4.6s ease-in-out infinite}
+ .terminal.end{animation-delay:2.83s}
+}
+@keyframes current{
+ 0%,3%{stroke-dashoffset:var(--len);opacity:0}
+ 7%{opacity:1}
+ 65%{stroke-dashoffset:calc(var(--len) - 1px);opacity:1}
+ 74%,100%{stroke-dashoffset:calc(var(--len) - 1px);opacity:0}
+}
+@keyframes terminal{0%,17%,100%{opacity:0}5%,8%{opacity:1}}
+.tools{margin-left:auto;gap:18px}
+.tools button{min-height:36px;display:grid;place-items:center}
+#lang{font-size:13px;font-weight:600;letter-spacing:.04em}
+#theme svg{width:21px;height:21px}
+[data-theme=night] .moon,html:not([data-theme=night]) .sun{display:none}
+main{margin-top:clamp(36px,5.4vh,76px)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(54px,6vw,78px);letter-spacing:-.066em;font-weight:735;line-height:1.08;margin-left:-.046em;margin-bottom:24px}
+h1 span{color:var(--accent)}
+.intro{max-width:670px;text-wrap:pretty}
+.intro p+p{margin-top:14px}
+.mark{white-space:nowrap;font-weight:620;padding:0 .15em .04em;border-radius:3px;background:linear-gradient(transparent 29%,var(--uw) 29%)}
+.mark.gg{background:linear-gradient(transparent 29%,var(--gg) 29%)}
+.mark img{width:1.02em;vertical-align:-.16em;margin-right:.24em}
+.gg img{border-radius:4px;width:1.1em;vertical-align:-.2em}
+h2{font-size:21px;font-weight:660;letter-spacing:-.045em}
+.list{display:grid;gap:24px;max-width:670px}
+.item{display:flex;align-items:flex-start;gap:16px;max-width:fit-content}
+.item>.ico{margin-top:4px;width:36px;height:36px;flex:none;object-fit:contain;border-radius:9px}
+.title{gap:7px;font-size:17.5px;font-weight:645;line-height:1.42;letter-spacing:-.035em}
+.title svg{width:15px;height:15px;stroke-width:2;color:var(--second);transition:transform .16s}
+.desc{display:block;color:var(--second);font-size:16px;line-height:1.52;margin-top:2px;text-wrap:pretty}
+.contracts{margin-top:33px}
+.clients{display:flex;align-items:center;gap:30px;margin-top:10px}
+.clients a{display:flex;align-items:center;justify-content:center;min-height:48px}
+.clients img{display:block}
+.clients:before{content:"";order:1;width:1px;height:31px;background:var(--line);opacity:.7}
+.appli{gap:6px;font-size:25px;line-height:1;font-weight:600;letter-spacing:-.065em}
+.appli img{width:29px}
+.xmovement{order:2}
+.xmovement img{width:66px}
+[data-theme=night] .appli img{filter:invert(1)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .clients a{transition:transform .18s ease-out}
+ .clients a:hover{transform:translateY(-2px);color:var(--ink)}
+}
+a.item:hover .title svg{transform:translate(2px,-2px);color:var(--accent)}
+footer{gap:26px;flex-wrap:wrap;color:var(--second);font-size:15px;font-weight:500;line-height:1.7;margin-top:clamp(38px,6.5vh,70px)}
+footer a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.mail{gap:8px;position:relative}
+.contact{gap:4px}
+.contact svg{width:14px}
+#copy{display:grid;place-items:center;width:22px;height:28px}
+#notice{position:absolute;top:100%;right:0;font-size:13px;color:var(--accent)}
+a:hover,button:hover{color:var(--accent);text-decoration-color:currentColor}
+.inner h1{font-size:clamp(43px,5vw,62px);margin-bottom:34px}
+.timeline{--logo:44px;--space:30px;list-style:none;padding:0;margin:0;max-width:652px}
+.job{display:grid;grid-template-columns:var(--logo) 1fr auto;column-gap:18px;row-gap:3px;position:relative;align-items:center}
+.job+.job{margin-top:var(--space)}
+.job:not(:last-child):before{content:"";position:absolute;left:calc(var(--logo)/2 - .5px);top:calc(var(--logo) + 9px);bottom:calc(7px - var(--space));border-left:1px dashed var(--line)}
+.job-logo{display:block;align-self:start;margin-top:2px;grid-row:1/3;width:var(--logo);height:var(--logo);border-radius:11px;box-shadow:0 0 0 1px #0d254313}
+.job-logo.phy{background:white;padding:5px}
+.job h2{display:flex;align-items:center;gap:10px;font-size:19px;line-height:1.3;font-weight:660;letter-spacing:-.04em}
+.batch{font-size:11px;line-height:1.5;font-weight:560;letter-spacing:.02em;color:var(--second);border:1px solid color-mix(in srgb,var(--line) 58%,transparent);padding:0 5px;border-radius:5px;white-space:nowrap}
+.role{grid-column:2/-1;grid-row:2;font-size:16px;line-height:1.4;color:var(--second);text-wrap:pretty}
+.dates{font-size:14px;letter-spacing:-.015em;font-weight:455;line-height:1.5;color:var(--second);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.active-job .dates:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px #357aff19}
+@media(min-width:731px){
+ main.inner{margin-top:clamp(40px,6.5vh,78px)}
+ .inner+footer{margin-top:clamp(38px,5.5vh,62px)}
+}
+@media(max-width:990px){
+.page{padding-bottom:22vw}
+body:before{opacity:.75}
+}
+@media(max-width:730px){
+body{font-size:17px}
+.page{width:calc(100% - 48px);padding-top:24px;padding-bottom:max(145px,28vw)}
+header{font-size:14px;gap:20px}
+nav{gap:17px}
+.tools{gap:14px}
+.brand{width:34px}
+footer{gap:16px 23px;margin-top:38px}
+h1{font-size:clamp(41px,11.6vw,60px)}
+main{margin-top:35px}
+.item{gap:13px}
+.item>.ico{width:32px;height:32px}
+.desc{font-size:15px}
+.title{font-size:17px}
+h2{font-size:19px}
+.timeline{--logo:38px;--space:25px}
+.job{column-gap:14px}
+.job h2{font-size:18px;gap:8px}
+.job-logo{border-radius:9px}
+.role{font-size:15px}
+.dates{font-size:13px}
+#lake{height:max(41vw,200px)}
+}
+@media(max-width:580px){
+.job{grid-template-columns:var(--logo) 1fr}
+.job-logo{grid-row:1/4}
+.dates{grid-column:2;grid-row:3;font-size:13px;gap:7px;margin-top:1px}
+.active-job .dates:before{width:5px;height:5px;margin-left:2px}
+.job:not(:last-child):before{top:calc(var(--logo) + 10px)}
+}
+@media(max-width:540px){
+.page{width:calc(100% - 42px)}
+header{gap:15px}
+nav{gap:14px}
+.tools{gap:11px}
+#lang{font-size:12px}
+#theme svg{width:18px}
+.mail{width:fit-content;margin-right:35%}
+footer{gap:9px 23px}
+.brand{width:30px}
+#lake{height:180px}
+#lake img,#lake canvas{width:110%;left:-3.2%}
+}
+@media(max-width:390px){
+header{gap:12px;font-size:13px}
+nav,.tools{gap:10px}
+.page{width:calc(100% - 32px)}
+}
+@media(max-width:374px){
+ header{flex-wrap:wrap;row-gap:10px;font-size:14px}
+ nav{order:3;flex-basis:100%;justify-content:space-between;gap:8px}
+ nav a{white-space:nowrap}
+ .tools{gap:18px}
+}
+.mark.phy,.mark.venu{background:linear-gradient(transparent 29%,#78b4ff4a 29%)}
+[data-theme=night] .phy img,[data-theme=night] .ico.phy{filter:invert(1)}
+.mark img{border-radius:3px}
+main{margin-top:clamp(54px,9vh,104px)}
+.intro{max-width:none}
+@media(min-width:731px){body{font-size:18px}.intro p+p{margin-top:18px}h1{margin-bottom:32px}}
+@media(max-width:730px){main{margin-top:54px}.inner{margin-top:36px}}
+body:after{content:"";position:absolute;inset:0;background:var(--paper);z-index:-3}
+</style>
+</head><body>
+<div class="page">
+<header>
+<a class="brand" href="#about" aria-label="Sami El-Figha">
+ <svg viewBox="-1.095 -.5675 2.19 1.135" aria-hidden="true">
+  <defs>
+   <path id="se-track" d="M-0.9100 0.3825 L-0.3711 0.3825 L-0.3613 0.3819 L-0.3517 0.3799 L-0.3424 0.3768 L-0.3336 0.3725 L-0.3254 0.3670 L-0.3180 0.3605 L-0.2020 0.2445 L-0.1955 0.2371 L-0.1900 0.2289 L-0.1857 0.2201 L-0.1826 0.2109 L-0.1806 0.2012 L-0.1800 0.1914 L-0.1800 0.1436 L-0.1806 0.1338 L-0.1826 0.1241 L-0.1857 0.1149 L-0.1900 0.1061 L-0.1955 0.0979 L-0.2020 0.0905 L-0.3180 -0.0255 L-0.3254 -0.0320 L-0.3336 -0.0374 L-0.3424 -0.0418 L-0.3517 -0.0449 L-0.3613 -0.0469 L-0.3711 -0.0475 L-0.6689 -0.0475 L-0.6787 -0.0481 L-0.6884 -0.0501 L-0.6976 -0.0532 L-0.7064 -0.0575 L-0.7146 -0.0630 L-0.7220 -0.0695 L-0.8380 -0.1855 L-0.8445 -0.1929 L-0.8499 -0.2011 L-0.8543 -0.2099 L-0.8574 -0.2192 L-0.8594 -0.2288 L-0.8600 -0.2386 L-0.8600 -0.2864 L-0.8594 -0.2962 L-0.8574 -0.3059 L-0.8543 -0.3151 L-0.8499 -0.3239 L-0.8445 -0.3321 L-0.8380 -0.3395 L-0.7220 -0.4555 L-0.7146 -0.4620 L-0.7064 -0.4674 L-0.6976 -0.4718 L-0.6884 -0.4749 L-0.6787 -0.4769 L-0.6689 -0.4775 L-0.3011 -0.4775 L-0.2913 -0.4769 L-0.2817 -0.4749 L-0.2724 -0.4718 L-0.2636 -0.4674 L-0.2554 -0.4620 L-0.2480 -0.4555 L0.1380 -0.0695 L0.1454 -0.0630 L0.1536 -0.0575 L0.1624 -0.0532 L0.1716 -0.0501 L0.1813 -0.0481 L0.1911 -0.0475 L0.8050 -0.0475 L0.8244 -0.0501 L0.8425 -0.0575 L0.8580 -0.0695 L0.8700 -0.0850 L0.8774 -0.1031 L0.8800 -0.1225 L0.8800 -0.2864 L0.8794 -0.2962 L0.8774 -0.3059 L0.8743 -0.3151 L0.8700 -0.3239 L0.8645 -0.3321 L0.8580 -0.3395 L0.7420 -0.4555 L0.7346 -0.4620 L0.7264 -0.4674 L0.7176 -0.4718 L0.7084 -0.4749 L0.6987 -0.4769 L0.6889 -0.4775 L0.3511 -0.4775 L0.3413 -0.4769 L0.3317 -0.4749 L0.3224 -0.4718 L0.3136 -0.4674 L0.3054 -0.4620 L0.2980 -0.4555 L0.1820 -0.3395 L0.1755 -0.3321 L0.1701 -0.3239 L0.1657 -0.3151 L0.1626 -0.3059 L0.1606 -0.2962 L0.1600 -0.2864 L0.1600 0.1914 L0.1606 0.2012 L0.1626 0.2109 L0.1657 0.2201 L0.1701 0.2289 L0.1755 0.2371 L0.1820 0.2445 L0.2980 0.3605 L0.3054 0.3670 L0.3136 0.3725 L0.3224 0.3768 L0.3317 0.3799 L0.3413 0.3819 L0.3511 0.3825 L0.9100 0.3825" pathLength="1"/>
+   <filter id="bloom" x="-40%" y="-85%" width="180%" height="270%" color-interpolation-filters="sRGB">
+    <feGaussianBlur stdDeviation=".125"/>
+   </filter>
+  </defs>
+  <use class="current" href="#se-track" stroke="var(--wire)" stroke-width=".36" style="--len:.09px" filter="url(#bloom)"/>
+  <g stroke="var(--wire)">
+   <use href="#se-track" stroke-width=".14" stroke-linecap="butt" stroke-dasharray="0 .018 .964 2"/>
+   <circle cx="-.91" cy=".3825" r=".1165" stroke-width=".097"/>
+   <circle cx=".91" cy=".3825" r=".1165" stroke-width=".097"/>
+  </g>
+  <use class="current" href="#se-track" stroke="#fff" stroke-width=".063" style="--len:.09px"/>
+  <use class="current" href="#se-track" stroke="#fff" stroke-width=".12" style="--len:.002px"/>
+  <circle class="terminal" cx="-.91" cy=".3825" r=".082" fill="#fff"/>
+  <circle class="terminal end" cx=".91" cy=".3825" r=".082" fill="#fff"/>
+ </svg>
 </a>
-<a aria-label="Manifesto" class="scroll-indicator__item is-neighbor" href="#manifesto">
-<span aria-hidden="true" class="scroll-indicator__bar"></span>
-</a>
-<a aria-label="Experience" class="scroll-indicator__item" data-i18n-attr="aria-label:home.navigationJourney" href="#parcours">
-<span aria-hidden="true" class="scroll-indicator__bar"></span>
-</a>
-<a aria-label="Toolkit" class="scroll-indicator__item" href="#toolkit">
-<span aria-hidden="true" class="scroll-indicator__bar"></span>
-</a>
-<a aria-label="Projects" class="scroll-indicator__item" data-i18n-attr="aria-label:home.navigationProjects" href="#projects">
-<span aria-hidden="true" class="scroll-indicator__bar"></span>
-</a>
-<a aria-label="Next and footer" class="scroll-indicator__item" data-i18n-attr="aria-label:home.navigationNext" href="#contact">
-<span aria-hidden="true" class="scroll-indicator__bar"></span>
-</a>
-</nav>
-<main>
-
-<section class="hero-three" id="hero">
-<div class="hero-three__frame">
-<canvas aria-hidden="true" class="webgl"></canvas>
-</div>
-<div class="hero-content">
-<h1 class="visually-hidden">Sami El-Figha · Electrical Engineering · Software &amp; AI</h1>
-</div>
-</section>
-
-<section class="manifesto" id="manifesto">
-<div class="container">
-<p class="text" data-i18n="home.manifesto">I build at the intersection of software, hardware and machine learning.</p>
-</div>
-</section>
-
-<section class="trajectory" id="parcours"><section aria-labelledby="experience-heading" class="experience" id="experience" style="--worlds:4"><div class="experience__sticky"><div class="experience__frame"><canvas aria-hidden="true" class="experience__canvas"></canvas><header class="experience__intro"><h2 class="experience__title" data-i18n="experience.heading" id="experience-heading">Experience</h2><p class="experience__subtitle" data-i18n="experience.subtitle">Four early-stage teams</p></header><ol class="experience__worlds"><li aria-labelledby="role-gutgutgoose" class="experience-world" data-index="0" data-slug="gutgutgoose"><div class="experience-world__lead"><div class="experience-world__brand-slot"><div class="experience-world__brand"><img alt="" class="experience-world__logo" decoding="async" height="256" src="/personal/experience/logos/gutgutgoose.webp" width="256"/><h3 class="experience-world__name" id="role-gutgutgoose">GutGutGoose</h3></div></div><div class="experience-world__details"><p class="experience-world__role" data-i18n="experience.roles.gutgutgoose.role">Founding Engineer</p><p class="experience-world__meta"><span data-i18n="experience.roles.gutgutgoose.dates">June 2026 to Present</span><span data-i18n="experience.roles.gutgutgoose.location">San Francisco, CA</span><span aria-label="Y Combinator S26" class="experience-world__yc">YC S26</span></p></div></div><ul class="experience-world__points"><li data-i18n="experience.roles.gutgutgoose.points.0">Built and trained machine-learning models on clinical and longitudinal health datasets to predict Parkinson’s risk and broader chronic-disease indicators, owning preprocessing, feature engineering, model selection, and evaluation in Python.</li><li data-i18n="experience.roles.gutgutgoose.points.1">Developed reproducible training pipelines with cross-validation, class-imbalance handling, calibration, and SHAP-based explainability; packaged inference behind FastAPI endpoints for integration into product workflows.</li><li data-i18n="experience.roles.gutgutgoose.points.2">Automated model retraining and evaluation workflows with AWS S3, SageMaker, Lambda, and Step Functions, including dataset versioning, scheduled runs, drift checks, and deployment-ready model artifacts.</li></ul></li><li aria-labelledby="role-blaze" class="experience-world" data-index="1" data-slug="blaze"><div class="experience-world__lead"><div class="experience-world__brand-slot"><div class="experience-world__brand"><img alt="" class="experience-world__logo" decoding="async" height="256" src="/personal/experience/logos/blaze.webp" width="256"/><h3 class="experience-world__name" id="role-blaze">Blaze</h3></div></div><div class="experience-world__details"><p class="experience-world__role" data-i18n="experience.roles.blaze.role">Forward Deployed Engineer Intern</p><p class="experience-world__meta"><span data-i18n="experience.roles.blaze.dates">April to June 2026</span><span data-i18n="experience.roles.blaze.location">San Francisco, CA · Remote</span><span aria-label="Y Combinator S24" class="experience-world__yc">YC S24</span></p></div></div><ul class="experience-world__points"><li data-i18n="experience.roles.blaze.points.0">Worked directly across product and engineering to ship agentic-finance integrations in TypeScript/Python, including an Agent Brief API listed on agentic.market with x402 payments for autonomous per-request purchasing and service discovery.</li><li data-i18n="experience.roles.blaze.points.1">Built cross-border payment workflows that normalized quotes, payment intents, wallet/network metadata, settlement events, retries, idempotency, and webhook state behind typed APIs for agent-driven transactions.</li><li data-i18n="experience.roles.blaze.points.2">Created internal automation for partner onboarding, transaction reconciliation, and workflow triage using AWS Lambda, API Gateway, Step Functions, EventBridge, SQS, Bedrock, and CloudWatch; also shipped an agentic content pipeline with FFmpeg and publishing adapters.</li></ul></li><li aria-labelledby="role-venu" class="experience-world" data-index="2" data-slug="venu"><div class="experience-world__lead"><div class="experience-world__brand-slot"><div class="experience-world__brand"><img alt="" class="experience-world__logo" decoding="async" height="256" src="/personal/experience/logos/venu.webp" width="256"/><h3 class="experience-world__name" id="role-venu">Venu AI</h3></div></div><div class="experience-world__details"><p class="experience-world__role" data-i18n="experience.roles.venu.role">Backend &amp; AI Engineering Intern</p><p class="experience-world__meta"><span data-i18n="experience.roles.venu.dates">February to April 2026</span><span data-i18n="experience.roles.venu.location">San Jose, CA · Remote</span><span aria-label="Y Combinator W21" class="experience-world__yc">YC W21</span></p></div></div><ul class="experience-world__points"><li data-i18n="experience.roles.venu.points.0">Automated end-to-end conference operations with Python, Django, React, Azure Functions, Service Bus, Blob Storage, and Container Apps, replacing manual coordination with event-driven workflows and internal tooling.</li><li data-i18n="experience.roles.venu.points.1">Built LLM-powered personalized outreach and semantic attendee/sponsor matchmaking; instrumented backend services with Application Insights and productionized integrations through Azure APIs and background workers.</li></ul></li><li aria-labelledby="role-neuralseek" class="experience-world" data-index="3" data-slug="neuralseek"><div class="experience-world__lead"><div class="experience-world__brand-slot"><div class="experience-world__brand"><img alt="" class="experience-world__logo" decoding="async" height="256" src="/personal/experience/logos/neuralseek.webp" width="256"/><h3 class="experience-world__name" id="role-neuralseek">NeuralSeek AI</h3></div></div><div class="experience-world__details"><p class="experience-world__role" data-i18n="experience.roles.neuralseek.role">AI Agent Developer Intern</p><p class="experience-world__meta"><span data-i18n="experience.roles.neuralseek.dates">October 2025 to January 2026</span><span data-i18n="experience.roles.neuralseek.location">Miami, FL · Remote</span></p></div></div><ul class="experience-world__points"><li data-i18n="experience.roles.neuralseek.points.0">Shipped a production AI agent on AWS for the mAIstro Challenge with 100% on-time milestone delivery; designed triage, execution, and review agents with parallel reasoning and fallback handling.</li><li data-i18n="experience.roles.neuralseek.points.1">Reduced average task resolution time by approximately 40% and improved response accuracy by approximately 30% across evaluation benchmarks through iterative prompt, tool-routing, and orchestration changes.</li></ul></li></ol><a class="experience__resume text-link" data-i18n="experience.resume" href="/Sami-El-Figha-Resume.pdf" rel="noopener" target="_blank">View résumé ↗</a></div></div></section>
-<section class="entry">
-<div class="container">
-<h2 class="title" data-i18n="home.trajectoryTitle">My journey</h2>
-</div>
-</section>
-<section class="trajectory-sentences">
-<div class="trajectory-sentences__pin-height">
-<div class="trajectory-sentences__container">
-<div aria-hidden="true" class="trajectory-sentences__visuals">
-<div class="trajectory-sentences__visual trajectory-sentences__visual--left"></div>
-<div class="trajectory-sentences__visual trajectory-sentences__visual--right"></div>
-<canvas aria-hidden="true" class="trajectory-sentences__canvas"></canvas>
-</div>
-<div class="trajectory-sentences__center">
-<div class="trajectory-sentences__sentence" data-i18n="home.trajectorySentence1">First</div>
-<div class="trajectory-sentences__sentence is-two-lines">
-<span data-i18n="home.trajectorySentence2Line1">building</span><br/>
-<span data-i18n="home.trajectorySentence2Line2">software.</span>
-</div>
-<div class="trajectory-sentences__sentence" data-i18n="home.trajectorySentence3">Then</div>
-<div class="trajectory-sentences__sentence is-two-lines">
-<span data-i18n="home.trajectorySentence4Line1">electrical</span><br/>
-<span data-i18n="home.trajectorySentence4Line2">engineering.</span>
-</div>
-<div class="trajectory-sentences__sentence is-today" data-i18n="home.trajectorySentence5">Today</div>
-<div class="trajectory-sentences__sentence is-dialogue" data-i18n="home.trajectorySentence6">I connect</div>
-<div class="trajectory-sentences__sentence is-both" data-i18n="home.trajectorySentence7">the two.</div>
-</div>
-</div>
-</div>
-</section>
-</section>
-
-<section class="toolkit" id="toolkit">
-<div class="toolkit__pin-height">
-<div class="toolkit__container">
-<div class="toolkit__header">
-<h2 class="toolkit__title">Toolkit</h2>
-<div class="toolkit__subtitle-wrap">
-<h3 class="toolkit__subtitle toolkit__subtitle--front" data-i18n="home.toolkitFront">Software &amp; AI</h3>
-<h3 class="toolkit__subtitle toolkit__subtitle--art" data-i18n="home.toolkitArt">Hardware &amp; Systems</h3>
-</div>
-</div>
-
-<div class="toolkit__wheel toolkit__wheel--frontend">
-<div class="toolkit__slot">
-<div class="toolkit-card toolkit-card--javascript">
-<img loading="lazy" alt="Python" class="toolkit-card__motion" data-i18n-attr="src:home.toolkitAssets.frontend.javascript" src="/personal/toolkit/en/01.webp"/>
-</div>
-</div>
-<div class="toolkit__slot">
-<div class="toolkit-card toolkit-card--threejs">
-<img loading="lazy" alt="TypeScript" class="toolkit-card__motion" data-i18n-attr="src:home.toolkitAssets.frontend.threejs" src="/personal/toolkit/en/02.webp"/>
-</div>
-</div>
-<div class="toolkit__slot">
-<div class="toolkit-card toolkit-card--glsl">
-<img loading="lazy" alt="React" class="toolkit-card__motion" data-i18n-attr="src:home.toolkitAssets.frontend.glsl" src="/personal/toolkit/en/03.webp"/>
-</div>
-</div>
-<div class="toolkit__slot">
-<div class="toolkit-card toolkit-card--gsap">
-<img loading="lazy" alt="FastAPI" class="toolkit-card__motion" data-i18n-attr="src:home.toolkitAssets.frontend.gsap" src="/personal/toolkit/en/04.webp"/>
-</div>
-</div>
-<div class="toolkit__slot">
-<div class="toolkit-card toolkit-card--vuejs">
-<img loading="lazy" alt="Django" class="toolkit-card__motion" data-i18n-attr="src:home.toolkitAssets.frontend.vuejs" src="/personal/toolkit/en/05.webp"/>
-</div>
-</div>
-<div class="toolkit__slot">
-<div class="toolkit-card toolkit-card--react">
-<img loading="lazy" alt="JavaScript" class="toolkit-card__motion" data-i18n-attr="src:home.toolkitAssets.frontend.react" src="/personal/toolkit/en/06.webp"/>
-</div>
-</div>
-<div class="toolkit__slot">
-<div class="toolkit-card toolkit-card--webflow">
-<img loading="lazy" alt="Node.js" class="toolkit-card__motion" data-i18n-attr="src:home.toolkitAssets.frontend.webflow" src="/personal/toolkit/en/07.webp"/>
-</div>
-</div>
-<div class="toolkit__slot toolkit__slot--transition">
-<div class="toolkit-card toolkit-card--flip toolkit-card--shopify">
-<div class="toolkit-card__flipper toolkit-card__motion">
-<div class="toolkit-card__face toolkit-card--front">
-<img loading="lazy" alt="SQL" data-i18n-attr="src:home.toolkitAssets.frontend.shopify" src="/personal/toolkit/en/08.webp"/>
-</div>
-<div class="toolkit-card__face toolkit-card__face--back">
-<img loading="lazy" alt="PyTorch" data-i18n-attr="src:home.toolkitAssets.artDirection.figma" src="/personal/toolkit/en/09.webp"/>
-</div>
-</div>
-</div>
-</div>
-</div>
-
-<div class="toolkit__wheel toolkit__wheel--art-direction">
-<div class="toolkit__slot">
-<div class="toolkit-card toolkit-card--figma">
-<img loading="lazy" alt="PyTorch" class="toolkit-card__motion" data-i18n-attr="src:home.toolkitAssets.artDirection.figma" src="/personal/toolkit/en/09.webp"/>
-</div>
-</div>
-<div class="toolkit__slot">
-<div class="toolkit-card toolkit-card--photoshop">
-<img loading="lazy" alt="C++" class="toolkit-card__motion" data-i18n-attr="src:home.toolkitAssets.artDirection.photoshop" src="/personal/toolkit/en/10.webp"/>
-</div>
-</div>
-<div class="toolkit__slot">
-<div class="toolkit-card toolkit-card--illustrator">
-<img loading="lazy" alt="Verilog" class="toolkit-card__motion" data-i18n-attr="src:home.toolkitAssets.artDirection.illustrator" src="/personal/toolkit/en/11.webp"/>
-</div>
-</div>
-<div class="toolkit__slot">
-<div class="toolkit-card toolkit-card--indesign">
-<img loading="lazy" alt="AWS" class="toolkit-card__motion" data-i18n-attr="src:home.toolkitAssets.artDirection.indesign" src="/personal/toolkit/en/12.webp"/>
-</div>
-</div>
-<div class="toolkit__slot">
-<div class="toolkit-card toolkit-card--after-effects">
-<img loading="lazy" alt="Azure" class="toolkit-card__motion" data-i18n-attr="src:home.toolkitAssets.artDirection.afterEffects" src="/personal/toolkit/en/13.webp"/>
-</div>
-</div>
-<div class="toolkit__slot">
-<div class="toolkit-card toolkit-card--capcut">
-<img loading="lazy" alt="Docker" class="toolkit-card__motion" data-i18n-attr="src:home.toolkitAssets.artDirection.capcut" src="/personal/toolkit/en/14.webp"/>
-</div>
-</div>
-<div class="toolkit__slot">
-<div class="toolkit-card toolkit-card--lightroom">
-<img loading="lazy" alt="HuggingFace" class="toolkit-card__motion" data-i18n-attr="src:home.toolkitAssets.artDirection.lightroom" src="/personal/toolkit/en/15.webp"/>
-</div>
-</div>
-<div class="toolkit__slot">
-<div class="toolkit-card toolkit-card--transition">
-<img alt="" class="toolkit-card__motion" decoding="async" loading="lazy" src="/personal/brand/transition.webp"/>
-<canvas aria-hidden="true" class="toolkit-card__cream-reveal toolkit-card__reveal-canvas toolkit-card__motion"></canvas>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="projects" id="projects">
-<div class="projects__pin-height">
-<div class="projects__container">
-<h2 class="projects__title" data-i18n="home.projectsTitle">Projects</h2>
-<nav aria-label="Projects" class="projects__list">
-<a class="projects__link" data-project="ghibli" data-project-theme="cream" href="/projects/oraxai/">oraxai</a>
-<a class="projects__link" data-project="mirage" data-project-theme="cream" href="/projects/mealflip/">mealflip</a>
-<a class="projects__link" data-project="pulse" data-project-theme="dark" href="/projects/lyric-engine/">lyric engine</a>
-<a class="projects__link" data-project="ornate" data-project-theme="cream" href="/projects/neuralforge/">neuralforge</a>
-<a class="projects__link" data-project="webflow" data-project-theme="dark" href="/projects/assetops/">assetops</a>
-</nav>
-</div>
-</div>
-</section>
-
-<section class="next-section">
-<div class="next-section__pin-height">
-<div class="next-section__container">
-<div class="next-section__intro">
-<p data-i18n="home.nextIntro">What’s next?</p>
-<a class="next-section__playground-link playground-link" href="/playground/">
-<span class="next-section__playground-label" data-i18n="home.playgroundLink">A detour through the Playground</span><span aria-hidden="true" class="next-section__playground-arrow">
-                  ↗
-                </span>
-</a>
-</div>
-<svg class="next-section__svg" fill="none" height="891" viewbox="0 0 3898 891" width="3898" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<lineargradient id="nextTextGradient" x1="0%" x2="100%" y1="0%" y2="0%">
-<stop offset="80%" stop-color="#f6c177"></stop>
-<stop offset="85%" stop-color="#9b7cff"></stop>
-<stop offset="100%" stop-color="#ff6b4a"></stop>
-</lineargradient>
-</defs>
-<path d="M0.398438 611.016C175.398 377.517 857.398 -285.484 1461.4 139.638C1911.53 456.46 2114.4 805.516 2679.4 611.016C3088.4 470.219 3704.54 -33.3124 4354.9 781.516C4700.9 1215.02 5305.6 1466.52 6108.4 328.516" id="nextPath"></path>
-<text class="next-section__text">
-<textpath href="#nextPath" id="nextTextPath" text-anchor="start">
-<tspan data-i18n="home.nextTextCream" id="nextTextCream">If our visions align,</tspan>
-<tspan data-i18n="home.nextTextGradient" fill="url(#nextTextGradient)" id="nextTextGradientPart">let’s shape what’s next together</tspan>
-</textpath>
-</text>
-<circle class="next-section__orb" cx="0" cy="0" fill="#ff6b4a" id="nextOrb" r="14"></circle>
-</svg>
-
-<footer aria-label="Footer" class="next-footer" data-i18n-attr="aria-label:home.footerLabel" id="contact">
-<div aria-hidden="true" class="next-footer__background"></div>
-<div class="next-footer__content">
-<div class="next-footer__inner">
-<div class="next-footer__main">
-<p class="next-footer__headline">
-<span data-i18n="home.footerLine1">Open to joining</span><br/>
-<span data-i18n="home.footerLine2">an ambitious team</span><br/>
-<span data-i18n="home.footerLine3">Software · Hardware · Machine Learning</span>
-</p>
-<div class="next-footer__meta">
-<a class="next-footer__meta-link text-link" data-i18n="home.legalNotice" href="/about/">About &amp; credits</a>
-<p>© 2026 Sami El-Figha</p>
-</div>
-</div>
-<nav aria-label="Footer navigation" class="next-footer__nav" data-i18n-attr="aria-label:home.footerNavigationLabel">
-<div class="next-footer__group">
-<p class="next-footer__group-title" data-i18n="home.footerExplore">Explore</p>
-<a class="text-link" data-i18n="home.footerJourney" href="#parcours">Experience</a>
-<a class="text-link" href="#toolkit">Toolkit</a>
-<a class="text-link" data-i18n="home.footerProjects" href="#projects">Projects</a>
-<a class="playground-link" href="/playground/">Playground</a>
-<a class="text-link" href="/contact/">Contact</a>
-</div>
-<div class="next-footer__group">
-<p class="next-footer__group-title">Contact</p>
-<a class="text-link" href="https://www.linkedin.com/in/samielfigha/" rel="noreferrer" target="_blank">LinkedIn</a>
-<a class="text-link" href="https://github.com/SMXFREEZE" rel="noreferrer" target="_blank">GitHub</a>
-<a class="text-link" href="mailto:sami.elfigha@gmail.com">Email</a>
-<a class="text-link" data-i18n="legal.resume" href="/Sami-El-Figha-Resume.pdf" rel="noopener" target="_blank">Download résumé</a></div>
-</nav>
-</div>
-</div>
+<nav><a href="#about">about</a><a href="#work">work</a><a href="#experience">experience</a></nav>
+<div class="tools">
+<button id="lang" type="button">FR</button>
+<button type="button" id="theme" aria-label="Dark mode">
+<svg class="moon" viewBox="0 0 24 24"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/><path d="M17 2v5m-2.5-2.5h5M21 9v2m-1-1h2"/></svg>
+<svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+</button></div>
+</header>
+<main aria-live="polite"></main>
+<footer>
+<div class="mail"><a href="mailto:sami.elfigha@gmail.com">sami.elfigha@gmail.com</a>
+<button type="button" id="copy" aria-label="Copy email"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4.5A1.5 1.5 0 0 0 14 3H5a2 2 0 0 0-2 2v9a1.5 1.5 0 0 0 1.5 1.5H5"/></svg></button><span id="notice" role="status"></span></div>
+<a href="https://github.com/SMXFREEZE">github</a>
+<a href="https://www.linkedin.com/in/samielfigha/">linkedin</a>
+<a class="contact" href="https://smxfreeze.github.io/Sami-El-Figha-Resume.pdf" target="_blank" rel="noopener"><span>résumé</span><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 </footer>
 </div>
+<div id="lake" aria-hidden="true">
+  <img src="/personal/lake/shoreline.webp" alt="">
+  <canvas hidden></canvas>
 </div>
-</section>
-</main>
-<script src="/personal/experience.js?v=d461ee8f96" type="module"></script></body>
-</html>
+<script type="x-shader/x-fragment" id="water-ink">precision highp float;
+uniform sampler2D art;
+uniform sampler2D silhouette;
+uniform float time;
+uniform vec3 touches[4];
+varying vec2 uv;
+const vec2 size=vec2(2172.,724.);
+const vec2 origin=vec2(1620.,500.);
+vec3 ink(vec2 p){return texture2D(art, p/size).rgb;}
 
+// Flap each wing around the original bird's body, with a separate beat
+// and flight path for each of the three small silhouettes.
+vec3 flying(vec3 paper,vec2 p,vec2 anchor,float phase,float drift){
+  vec2 d=p-anchor+vec2(drift,0.);
+  if(abs(d.x)>14.) return paper;
+  float beat=time*6.4+phase;
+  d.y+=sin(time*.66+phase)*3.8+sin(time*.24)*10.+sin(beat)*.8;
+  d.y-=sin(beat)*max(0.,abs(d.x)-1.2)*.67;
+  if(abs(d.y)>8.) return paper;
+  return min(paper,ink(anchor+d));
+}
+void main(){
+  vec2 p=uv*size;
+  if(p.x<540. && p.y<608.){
+    // Little gusts, tapering to zero where the trees meet the rock.
+    float h=1.-smoothstep(220.,592.,p.y);
+    float wind=sin(time*1.25+.011*p.x+.006*p.y)+.35*sin(time*2.2+p.x*.035);
+    float sway=h*(1.-smoothstep(280.,536.,p.x));
+    p.x+=sway*(4.1*wind+2.1*sin(time*.6));
+    p.y+=sway*1.6*sin(p.x*.042+time*1.65);
+  }
+  if(p.y<440.){
+    gl_FragColor=vec4(ink(p),1.);
+    return;
+  }
+  // The flock starts in its printed position and circles back periodically.
+  vec3 birds=vec3(1.);
+  if(p.y<582.){
+    float flight=mod(210.+time*47.,1960.)-210.;
+    float x=2021.-flight;
+    if(abs(p.x-x-42.)<72.){
+      float climb=smoothstep(-60.,365.,flight)*50.-smoothstep(880.,1570.,flight)*32.;
+      vec2 air=p+vec2(0.,climb);
+      vec3 flock=flying(birds,air,vec2(2021.,553.),0.,flight);
+      flock=flying(flock,air,vec2(2064.,541.),2.1,flight+3.*sin(time*.75));
+      flock=flying(flock,air,vec2(2104.,534.),4.5,flight+5.*sin(time*.45));
+      birds=mix(birds,flock,smoothstep(390.,645.,p.x));
+    }
+  }
+  // The bird faces left. Keep its speed positive, including between strokes,
+  // and wrap beyond the edges of the print, clear of the reflection.
+  float distanceSwum=time*22.+1.6*sin(time*2.07)+2.3*sin(time*.72);
+  float slide=560.-mod(560.+distanceSwum,2520.);
+  float foreground=1.-smoothstep(350.,1210.,1775.+slide);
+  float bob=1.6*sin(time*2.07)+.55*sin(time*3.1);
+  vec2 glide=vec2(slide,24.*foreground+bob);
+  vec2 q=p;
+  // Horizontal surface currents at three different spatial scales.
+  if(p.y>636.){
+    float depth=smoothstep(636.,724.,p.y);
+    float w=sin(p.y*.54+p.x*.021+time*2.1)+
+         .68*sin(p.y*.97-p.x*.036-time*1.33)+
+         .4*sin(p.y*1.7+p.x*.056+time*2.74);
+    float v=sin(p.y*.29+p.x*.013-time*1.45)+.54*sin(p.y*.74-p.x*.024+time*1.85);
+    q.x+=(.5+depth*3.5)*w;
+    q.y+=smoothstep(637.,662.,p.y)*(.43+depth*.54)*v;
+    for(int i=0;i<4;i++){
+      float age=time-touches[i].z;
+      if(age>=0. && age<2.8){
+        vec2 delta=(p-touches[i].xy)*vec2(.45,1.);
+        float dist=length(delta);
+        float crest=dist-age*54.;
+        float power=(1.-smoothstep(0.,2.8,age))*(1.-smoothstep(0.,35.,abs(crest)));
+        q+=vec2(3.5,2.)*delta/max(1.,dist)*sin(crest*.42)*power*smoothstep(636.,649.,p.y);
+      }
+    }
+  }
+  vec3 color=ink(q);
+  if(p.x>2004. && p.y>520. && p.y<566.)color=ink(p-vec2(0.,52.));
+  if(p.x>1540. && p.x<2010. && p.y>527.){
+    // Continue the adjacent strip of shoreline behind the starting point.
+    float patch=smoothstep(1640.,1656.,q.x)*(1.-smoothstep(1899.,1915.,q.x));
+    patch*=smoothstep(530.,547.,q.y);
+    color=mix(color,ink(vec2(3812.-q.x,max(568.,q.y))),patch);
+  }
+  color=min(color,birds);
+  vec2 g=p-glide;
+  if(g.x>1610. && g.x<1950. && g.y>535.){
+    g.x+=.018*sin(time*1.36)*(g.y-645.);
+    g.y+=.009*sin(time*1.36)*(g.x-1784.);
+    float reflected=smoothstep(648.,657.,g.y);
+    g+=reflected*(q-p+vec2(0.,bob*1.55));
+    float a=texture2D(silhouette,(g-origin)/vec2(320.,224.)).a;
+    color=mix(color,ink(g),a);
+  }
+  gl_FragColor=vec4(color,1.);
+}
+</script>
+<script>
+const $=s=>document.querySelector(s),root=document.documentElement;
+const up='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>';
+const work=[
+ ['https://labs.gutgutgoose.com/parkinsons-classification.html','/personal/experience/logos/gutgutgoose.webp','gg','gutgutgoose labs',
+  'my working paper on gut microbes and biomarkers in parkinson’s disease.',
+  'mon étude sur le microbiote et les biomarqueurs de la maladie de Parkinson.'],
+ ['https://phydata.tech/research','/personal/lake/phydata-icon.png','phy','phydata',
+  'research notes on training robots with motion and touch data.',
+  'nos recherches sur l’apprentissage des robots par le mouvement et le toucher.'],
+ ['https://oraxai.ca/','/personal/lake/orax-icon.png','orax','oraxai',
+  'a tool i built to tailor résumés to job descriptions.',
+  'un outil que j’ai créé pour adapter un CV à une offre d’emploi.']
+];
+const jobs=[
+ {name:'gutgutgoose',logo:'/personal/experience/logos/gutgutgoose.webp',batch:'S26',active:true,
+  role:['founding engineer','ingénieur en intelligence artificielle'],dates:['jun 2026 – present','juin 2026 – aujourd’hui']},
+ {name:'phydata',logo:'/personal/lake/phydata-icon.png',active:true,
+  role:['founder','fondateur'],dates:['present','aujourd’hui']},
+ {name:'blaze',logo:'/personal/experience/logos/blaze.webp',batch:'S24',
+  role:['forward deployed engineering intern','stagiaire en ingénierie de déploiement'],dates:['apr – jun 2026','avr. – juin 2026']},
+ {name:'venu',logo:'/personal/experience/logos/venu.webp',batch:'W21',
+  role:['backend & AI engineering intern','stagiaire en développement backend et IA'],dates:['feb – apr 2026','févr. – avr. 2026']}
+];
+const uw='<a class="mark" href="https://uwaterloo.ca/"><img src="/personal/lake/uw.png" alt="">uwaterloo</a>';
+const gg='<a class="mark gg" href="https://labs.gutgutgoose.com/"><img src="/personal/experience/logos/gutgutgoose.webp" alt="">gutgutgoose</a>';
+const phy='<a class="mark phy" href="https://phydata.tech/"><img src="/personal/lake/phydata-icon.png" alt="">phydata</a>';
+const blaze='<a class="mark blaze" href="#experience"><img src="/personal/experience/logos/blaze.webp" alt="">blaze</a>';
+const venu='<a class="mark venu" href="#experience"><img src="/personal/experience/logos/venu.webp" alt="">venu</a>';
+const intro=[
+  '<p>i study electrical engineering at '+uw+'.</p><p>i’m a founding engineer at '+gg+' and founder of '+phy+'.</p><p>previously at '+blaze+' and '+venu+'.</p>',
+  '<p>j’étudie en génie électrique à '+uw+'.</p><p>je suis ingénieur en IA chez '+gg+' et j’ai fondé '+phy+'.</p><p>avant ça, j’étais chez '+blaze+' et '+venu+'.</p>'
+];const fr=()=>root.lang==='fr';
+const T=(en,french)=>fr()?french:en;
+function save(key,val){try{localStorage.setItem('se:'+key,val)}catch{}}
+function render(){
+ const labels={about:T('about','à propos'),work:T('work','travaux'),experience:T('experience','expérience')};
+ const hash=location.hash==='#projects'?'work':location.hash.slice(1);
+ const route=Object.hasOwn(labels,hash)?hash:'about';
+ document.querySelectorAll('nav a').forEach(a=>{
+   a.textContent=labels[a.hash.slice(1)];if(a.hash==='#'+route)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
+ });
+ $('#lang').textContent=T('FR','EN');
+ $('#lang').setAttribute('aria-label',T('Français','English'));
+ $('#theme').setAttribute('aria-label',T('Dark mode','Mode sombre'));
+ $('#theme').setAttribute('aria-pressed',root.dataset.theme==='night');
+ $('#copy').title=T('Copy email address','Copier l’adresse courriel');
+ $('#copy').setAttribute('aria-label',$('#copy').title);
+ $('.contact span').textContent=T('résumé','CV');
+ const main=$('main');
+ main.className=route==='about'?'':'inner';
+ const title=s=>'<h1>'+s+'<span>.</span></h1>';
+ document.title='Sami El-Figha · '+labels[route];
+ if(route==='about'){
+   main.innerHTML=title('sami el-figha')+'<div class="intro">'+intro[+fr()]+'</div>';
+ }else if(route==='work'){
+   main.innerHTML=title(labels[route])+'<div class="list">'+work.map(([href,icon,brand,name,en,f])=>
+     '<a class="item" href="'+href+'"><img class="ico '+brand+'" src="'+icon+'" alt=""><div><span class="title">'+name+up+'</span><span class="desc">'+T(en,f)+'</span></div></a>'
+   ).join('')+'</div>';
+   main.insertAdjacentHTML('beforeend',`
+       <section class="contracts" aria-labelledby="contracts-heading">
+         <h2 class="title" id="contracts-heading">${T('contract work','mandats')}</h2>
+         <div class="clients">
+           <a class="appli" href="https://applisolutions.com/" aria-label="Appli AI" title="Appli AI"><img src="/personal/lake/appli-mark.svg" alt="">Appli</a>
+           <a class="xmovement" href="https://xmovement.com/" title="X Movement"><img src="/personal/lake/x-movement-logo.webp" alt="X Movement"></a>
+         </div>
+       </section>`);
+ }else{
+   main.innerHTML=title(labels[route])+'<ol class="timeline">'+jobs.map(job=>`
+     <li class="job${job.active?' active-job':''}">
+       <img class="job-logo${job.name==='phydata'?' phy':''}" src="${job.logo}" alt="">
+       <h2>${job.name}${job.batch?'<span class="batch">YC '+job.batch+'</span>':''}</h2>
+       <p class="role">${T(...job.role)}</p>
+       <span class="dates">${T(...job.dates)}</span>
+     </li>`).join('')+'</ol>';
+ }
+}
+$('#lang').onclick=()=>{root.lang=T('fr','en');save('lang',root.lang);render()};
+$('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='night'?'day':'night';save('theme',root.dataset.theme);$('#theme').setAttribute('aria-pressed',root.dataset.theme==='night')};
+let timer;
+$('#copy').onclick=async()=>{
+ const el=$('.mail a');
+ try{await navigator.clipboard.writeText(el.textContent);$('#notice').textContent=T('copied!','copié !')}
+ catch{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);$('#notice').textContent=T('select & copy','sélectionner et copier')}
+ clearTimeout(timer);timer=setTimeout(()=>$('#notice').textContent='',1800);
+};
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+render()
+;// All visible ink comes from the original 2172 × 724 print.
+// The mask follows its goose and the reflection below the waterline.
+function gooseMask(){
+  const mask=document.createElement('canvas');
+  mask.width=320;
+  mask.height=224;
+  const c=mask.getContext('2d');
+  c.translate(-120,0);
+  c.fillStyle='white';
+  c.shadowColor='#fff';
+  c.shadowBlur=2;
+  c.fill(new Path2D('M155 77 L155 70 L177 59 Q183 49 198 49 Q222 49 224 83 Q226 101 217 122 Q250 101 287 101 Q315 101 350 106 L390 114 L392 118 L398 121 L398 126 L377 131 L356 149 L358 151 L180 151 Q174 130 195 111 Q210 88 196 79 L171 75 Z'));
+  c.shadowBlur=0;
+  const wake=c.createLinearGradient(151,0,408,0);
+  for(const [x,opacity] of [[0,0],[.09,.45],[.15,1],[.69,1],[.9,.88],[1,0]])
+    wake.addColorStop(x,'rgba(255,255,255,'+opacity+')');
+  c.fillStyle=wake;
+  c.fillRect(151,149,257,76);
+  return mask;
+}
+function animateLake(){
+  const scene=$('#lake'),canvas=scene.querySelector('canvas'),art=scene.querySelector('img');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let ready=false,visible=false,frame=0,previous=0,time=0,slot=0;
+  let gl,clock,touches;
+  const waves=new Float32Array(12).fill(-99);
+  function init(){
+    gl=canvas.getContext('webgl',{antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'low-power'});
+    if(!gl)return false;
+    const program=gl.createProgram();
+    function compile(type,text){
+      const shader=gl.createShader(type);
+      gl.shaderSource(shader,text);
+      gl.compileShader(shader);
+      if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
+      gl.attachShader(program,shader);
+    }
+    compile(gl.VERTEX_SHADER,`
+      attribute vec2 xy;
+      varying vec2 uv;
+      void main(){uv=xy*vec2(.5,-.5)+.5;gl_Position=vec4(xy,0.,1.);}`);
+    compile(gl.FRAGMENT_SHADER,$('#water-ink').textContent);
+    gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const xy=gl.getAttribLocation(program,'xy');
+    gl.enableVertexAttribArray(xy);
+    gl.vertexAttribPointer(xy,2,gl.FLOAT,false,0,0);
+    clock=gl.getUniformLocation(program,'time');
+    touches=gl.getUniformLocation(program,'touches[0]');
+    function texture(index,name,img){
+      gl.activeTexture(gl.TEXTURE0+index);
+      gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+      for(const param of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,param,gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+      gl.uniform1i(gl.getUniformLocation(program,name),index);
+    }
+    texture(0,'art',art);
+    texture(1,'silhouette',gooseMask());
+    return true;
+  }
+  function draw(now){
+    frame=requestAnimationFrame(draw);
+    if(previous && now-previous<32)return;
+    if(previous)time+=Math.min(now-previous,80)/1000;
+    previous=now;
+    gl.uniform1f(clock,time);
+    gl.uniform3fv(touches,waves);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    canvas.hidden=false;
+  }
+  function sync(){
+    cancelAnimationFrame(frame);
+    frame=0;
+    previous=0;
+    if(!visible||document.hidden||reduced.matches||!art.naturalWidth){
+      canvas.hidden=true;
+      return;
+    }
+    if(!ready)ready=init();
+    if(!ready||gl.isContextLost())return;
+    const scale=Math.min(2,devicePixelRatio);
+    const w=Math.min(2172,Math.ceil(art.clientWidth*scale));
+    const h=Math.min(724,Math.ceil(scene.clientHeight*scale));
+    if(canvas.width!==w||canvas.height!==h){
+      canvas.width=w;
+      canvas.height=h;
+      gl.viewport(0,0,w,h);
+    }
+    draw(performance.now());
+  }
+  let lastRipple=-1;
+  function ripple(event){
+    if(!frame||(event.type==='pointermove' && time-lastRipple<.16))return;
+    const bounds=canvas.getBoundingClientRect();
+    const y=(event.clientY-bounds.top)*724/bounds.height;
+    if(y<636||y>724)return;
+    const x=(event.clientX-bounds.left)*2172/bounds.width;
+    waves.set([x,y,time],slot*3);
+    lastRipple=time;
+    slot=(slot+1)%4;
+  }
+  window.addEventListener('pointerdown',ripple,{passive:true});
+  window.addEventListener('pointermove',ripple,{passive:true});
+  canvas.addEventListener('webglcontextlost',event=>{
+    event.preventDefault();cancelAnimationFrame(frame);frame=0;
+    canvas.hidden=true;ready=false;
+  });
+  canvas.addEventListener('webglcontextrestored',sync);
+  new ResizeObserver(sync).observe(scene);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(scene);
+  document.addEventListener('visibilitychange',sync);
+  reduced.addEventListener('change',sync);
+  art.addEventListener('load',sync);
+}
+animateLake();
+
+</script>
+</body>
+</html>
