@@ -109,7 +109,8 @@ a:hover,button:hover{color:var(--accent);text-decoration-color:currentColor}
 .inner h1{font-size:clamp(43px,5vw,62px);margin-bottom:34px}
 .timeline{--logo:44px;--space:30px;list-style:none;padding:0;margin:0;max-width:652px}
 .job{display:grid;grid-template-columns:var(--logo) 1fr auto;column-gap:18px;row-gap:3px;position:relative;align-items:center}
-.job+.job{margin-top:var(--space)}
+.timeline>li+li{margin-top:var(--space)}
+.job:is(:hover,:focus-visible) h2{color:var(--accent)}
 .job-logo{display:block;align-self:start;margin-top:2px;grid-row:1/3;width:var(--logo);height:var(--logo);border-radius:11px;box-shadow:0 0 0 1px #0d254313}
 .job-logo.phy{background:white;padding:5px}
 .job h2{display:flex;align-items:center;gap:10px;font-size:19px;line-height:1.3;font-weight:660;letter-spacing:-.04em}
@@ -343,6 +344,13 @@ const work=[
   'a tool i built to tailor résumés to job descriptions.',
   'un outil que j’ai créé pour adapter un CV à une offre d’emploi.']
 ];
+const destinations={
+  uwaterloo:'https://uwaterloo.ca/future-students/programs/electrical-engineering#:~:text=ranked%20%231%20in%20Canada,for%20electrical%20engineering',
+  gutgutgoose:'https://labs.gutgutgoose.com/our-team.html#sami-el-figha',
+  phydata:'https://phydata.tech/',
+  blaze:'https://blaze.money/',
+  venu:'https://www.venu3d.com/'
+};
 const jobs=[
  {name:'gutgutgoose',logo:'/personal/experience/logos/gutgutgoose.webp',batch:'S26',active:true,
   role:['founding engineer','ingénieur en intelligence artificielle'],dates:['jun 2026 – present','juin 2026 – aujourd’hui']},
@@ -353,11 +361,10 @@ const jobs=[
  {name:'venu',logo:'/personal/experience/logos/venu.webp',batch:'W21',
   role:['backend & AI engineering intern','stagiaire en développement backend et IA'],dates:['feb – apr 2026','févr. – avr. 2026']}
 ];
-const uw='<a class="mark" href="https://uwaterloo.ca/"><img src="/personal/lake/uw.png" alt="">uwaterloo</a>';
-const gg='<a class="mark gg" href="https://labs.gutgutgoose.com/"><img src="/personal/experience/logos/gutgutgoose.webp" alt="">gutgutgoose</a>';
-const phy='<a class="mark phy" href="https://phydata.tech/"><img src="/personal/lake/phydata-icon.png" alt="">phydata</a>';
-const blaze='<a class="mark blaze" href="#experience"><img src="/personal/experience/logos/blaze.webp" alt="">blaze</a>';
-const venu='<a class="mark venu" href="#experience"><img src="/personal/experience/logos/venu.webp" alt="">venu</a>';
+const mark=(name,logo,style)=>`<a class="mark ${style}" href="${destinations[name]}" target="_blank" rel="noopener"><img src="${logo}" alt="">${name}</a>`;
+const uw=mark('uwaterloo','/personal/lake/uw.png','uw');
+const employers=Object.fromEntries(jobs.map(({name,logo})=>[name,mark(name,logo,({gutgutgoose:'gg',phydata:'phy'})[name]||name)]));
+const {gutgutgoose:gg,phydata:phy,blaze,venu}=employers;
 const intro=[
   '<p>i study electrical engineering at '+uw+'.</p><p>i’m a founding engineer at '+gg+' and founder of '+phy+'.</p><p>previously at '+blaze+' and '+venu+'.</p>',
   '<p>j’étudie en génie électrique à '+uw+'.</p><p>je suis ingénieur en IA chez '+gg+' et j’ai fondé '+phy+'.</p><p>avant ça, j’étais chez '+blaze+' et '+venu+'.</p>'
@@ -398,12 +405,12 @@ function render(){
        </section>`);
  }else{
    main.innerHTML=title(labels[route])+'<ol class="timeline">'+jobs.map(job=>`
-     <li class="job${job.active?' active-job':''}">
+     <li><a class="job${job.active?' active-job':''}" href="${destinations[job.name]}" target="_blank" rel="noopener">
        <img class="job-logo${job.name==='phydata'?' phy':''}" src="${job.logo}" alt="">
        <h2>${job.name}${job.batch?'<span class="batch">YC '+job.batch+'</span>':''}</h2>
        <p class="role">${T(...job.role)}</p>
        <span class="dates">${T(...job.dates)}</span>
-     </li>`).join('')+'</ol>';
+     </a></li>`).join('')+'</ol>';
  }
 }
 $('#lang').onclick=()=>{root.lang=T('fr','en');save('lang',root.lang);render()};
