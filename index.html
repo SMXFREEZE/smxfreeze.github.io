@@ -138,7 +138,6 @@ a:hover,button:hover{color:var(--accent);text-decoration-color:currentColor}
 .timeline>li+li{margin-top:var(--space)}
 .job[data-company="gutgutgoose"]{--day-color:#557600;--night-color:#d1f225}
 .job[data-company="phydata"]{--day-color:#365cc0;--night-color:#97baff}
-.job[data-company="marmy"]{--day-color:#c44300;--night-color:#ff8848}
 .job[data-company="blaze"]{--day-color:#8d6800;--night-color:#fff000}
 .job[data-company="venu"]{--day-color:#0873a3;--night-color:#64c6f4}
 .job h2{color:var(--ink);--job-color:var(--day-color,var(--accent))}
@@ -161,7 +160,6 @@ a:hover,button:hover{color:var(--accent);text-decoration-color:currentColor}
 .page{padding-bottom:22vw}
 body:before{opacity:.75}
 }
-.mark.marmy{background:linear-gradient(transparent 29%,#ff7a253d 29%)}
 .mark.phy,.mark.venu{background:linear-gradient(transparent 29%,#78b4ff4a 29%)}
 [data-theme=night] .phy img,[data-theme=night] .ico.phy{filter:invert(1)}
 .mark img{border-radius:3px}
@@ -643,12 +641,11 @@ const destinations={
   uwaterloo:'https://uwaterloo.ca/future-students/programs/electrical-engineering#:~:text=ranked%20%231%20in%20Canada,for%20electrical%20engineering',
   gutgutgoose:'https://labs.gutgutgoose.com/our-team.html#sami-el-figha',
   phydata:'https://phydata.tech/',
-  marmy:'https://marmy.dev/',
   blaze:'https://blaze.money/',
   venu:'https://www.venu3d.com/'
 };
-const ycBadge=batch=>`<svg class="batch" role="img" aria-label="Y Combinator${batch?' '+batch:''}" viewBox="0 0 48 48">
-  <title>Y Combinator${batch?' · '+batch:''}</title>
+const ycBadge=batch=>`<svg class="batch" role="img" aria-label="Y Combinator ${batch}" viewBox="0 0 48 48">
+  <title>Y Combinator · ${batch}</title>
   <path d="M47.9985 47.9994H0V8.61853e-07H47.9985V47.9994Z" fill="#FF6600"/>
   <path d="M13.9012 11.7843H17.6595L22.4961 21.5325C23.203 22.9836 23.7984 24.3976 23.7984 24.3976C23.7984 24.3976 24.4313 23.021 25.175 21.5325L30.0868 11.7843H33.5843L25.2865 27.3746V37.309H22.1244V27.1884L13.9012 11.7843Z" fill="white"/>
 </svg>`;
@@ -664,8 +661,6 @@ const jobs=[
   role:['founding engineer','ingénieur en intelligence artificielle'],dates:['jun 2026 – present','juin 2026 – aujourd’hui']},
  {name:'phydata',badge:inceptionBadge,logo:'/personal/lake/phydata-icon.png',
   role:['founder','fondateur'],dates:['present','aujourd’hui']},
- {name:'marmy',logo:'/personal/experience/logos/marmy.png',badge:()=>ycBadge(),
-  role:['founding engineer','ingénieur de l’équipe fondatrice'],dates:['feb – jun 2026','févr. – juin 2026']},
  {name:'blaze',logo:'/personal/experience/logos/blaze.webp',badge:()=>ycBadge('S24'),
   role:['forward deployed engineering intern','stagiaire en ingénierie de déploiement'],dates:['dec 2025 – feb 2026','déc. 2025 – févr. 2026']},
  {name:'venu',logo:'/personal/experience/logos/venu.webp',badge:()=>ycBadge('W21'),
@@ -674,10 +669,10 @@ const jobs=[
 const mark=(name,logo,style)=>`<a class="mark ${style}" href="${destinations[name]}" target="_blank" rel="noopener"><img src="${logo}" alt="">${name}</a>`;
 const uw=mark('uwaterloo','/personal/lake/uw.png','uw');
 const employers=Object.fromEntries(jobs.map(({name,logo})=>[name,mark(name,logo,({gutgutgoose:'gg',phydata:'phy'})[name]||name)]));
-const {gutgutgoose:gg,phydata:phy,marmy,blaze,venu}=employers;
+const {gutgutgoose:gg,phydata:phy,blaze,venu}=employers;
 const intro=[
-  '<p>i study electrical engineering at '+uw+'.</p><p>i’m a founding engineer at '+gg+' <span class="paired">and founder of '+phy+'.</span></p><p>previously at '+marmy+', '+blaze+' and '+venu+'.</p>',
-  '<p>j’étudie en génie électrique à '+uw+'.</p><p>je suis ingénieur en IA chez '+gg+' <span class="paired">et j’ai fondé '+phy+'.</span></p><p>avant ça, j’étais chez '+marmy+', '+blaze+' et '+venu+'.</p>'
+  '<p>i study electrical engineering at '+uw+'.</p><p>i’m a founding engineer at '+gg+' <span class="paired">and founder of '+phy+'.</span></p><p>previously at '+blaze+' and '+venu+'.</p>',
+  '<p>j’étudie en génie électrique à '+uw+'.</p><p>je suis ingénieur en IA chez '+gg+' <span class="paired">et j’ai fondé '+phy+'.</span></p><p>avant ça, j’étais chez '+blaze+' et '+venu+'.</p>'
 ];const fr=()=>root.lang==='fr';
 const T=(en,french)=>fr()?french:en;
 function save(key,val){try{localStorage.setItem('se:'+key,val)}catch{}}
