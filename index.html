@@ -141,6 +141,7 @@ a:hover,button:hover{color:var(--accent);text-decoration-color:currentColor}
 .job-logo.phy{background:white;padding:5px}
 .job h2{display:flex;align-items:center;gap:8px;font-size:19px;line-height:1.3;font-weight:660;letter-spacing:-.04em}
 .batch{flex:none;width:17px;height:17px;stroke:none;border-radius:3px}
+.inception{flex:none;width:1.15em;height:auto;stroke:none}
 .role{grid-column:2/-1;grid-row:2;font-size:16px;line-height:1.4;color:var(--second);text-wrap:pretty}
 .dates{font-size:14px;letter-spacing:-.015em;font-weight:455;line-height:1.5;color:var(--second);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:9px;white-space:nowrap}
 @media(min-width:731px){
@@ -640,14 +641,21 @@ const ycBadge=batch=>`<svg class="batch" role="img" aria-label="Y Combinator ${b
   <path d="M47.9985 47.9994H0V8.61853e-07H47.9985V47.9994Z" fill="#FF6600"/>
   <path d="M13.9012 11.7843H17.6595L22.4961 21.5325C23.203 22.9836 23.7984 24.3976 23.7984 24.3976C23.7984 24.3976 24.4313 23.021 25.175 21.5325L30.0868 11.7843H33.5843L25.2865 27.3746V37.309H22.1244V27.1884L13.9012 11.7843Z" fill="white"/>
 </svg>`;
+const inceptionBadge=()=>{
+ const label=T('NVIDIA Inception startup','Startup du programme NVIDIA Inception');
+ return `<svg class="inception" role="img" aria-label="${label}" viewBox="213 522 598 396">
+  <title>${label}</title>
+  <path fill="#76b900" d="M436.93785,640.78361v-35.49175c3.4459-.24553,6.92613-.42918,10.4726-.54024,97.07249-3.05104,160.75618,83.40761,160.75618,83.40761,0,0-68.78225,95.53503-142.53101,95.53503-10.62215,0-20.12751-1.71234-28.69777-4.58826v-107.62396c37.79122,4.56486,45.3879,21.25692,68.11388,59.12728l50.52954-42.60379s-36.88389-48.37696-99.0625-48.37696c-6.76609,0-13.23133.47815-19.58092,1.15504M436.93785,523.54106v53.0144c3.48438-.27548,6.97313-.49739,10.4726-.62333,134.99401-4.54781,222.93894,110.70911,222.93894,110.70911,0,0-101.01819,122.83652-206.25515,122.83652-9.64223,0-18.67162-.89028-27.15639-2.39142v32.76954c7.25714.92242,14.77052,1.46463,22.61492,1.46463,97.93719,0,168.75864-50.01037,237.34237-109.20595,11.3631,9.10406,57.91698,31.25152,67.49078,40.95975-65.2126,54.58595-217.17638,98.58388-303.32785,98.58388-8.30134,0-16.28653-.50177-24.12021-1.25321v46.05397h372.23407v-392.91789h-372.23407ZM436.93785,779.10599v27.98036c-90.57969-16.14985-115.72071-110.3077-115.72071-110.3077,0,0,43.48994-48.18696,115.72071-55.99504v30.69842c-.05553,0-.09183-.01487-.14102-.01487-37.90229-4.55218-67.51832,30.86283-67.51832,30.86283,0,0,16.59175,59.61825,67.65934,76.776M276.05771,692.6985s53.68509-79.21639,160.88014-87.40665v-28.7364c-118.72891,9.52895-221.54711,110.08578-221.54711,110.08578,0,0,58.23072,168.35047,221.54711,183.76373v-30.54909c-119.84569-15.0781-160.88014-147.15739-160.88014-147.15739Z"/>
+ </svg>`;
+};
 const jobs=[
- {name:'gutgutgoose',logo:'/personal/experience/logos/gutgutgoose.webp',batch:'S26',
+ {name:'gutgutgoose',logo:'/personal/experience/logos/gutgutgoose.webp',badge:()=>ycBadge('S26'),
   role:['founding engineer','ingénieur en intelligence artificielle'],dates:['jun 2026 – present','juin 2026 – aujourd’hui']},
- {name:'phydata',logo:'/personal/lake/phydata-icon.png',
+ {name:'phydata',badge:inceptionBadge,logo:'/personal/lake/phydata-icon.png',
   role:['founder','fondateur'],dates:['present','aujourd’hui']},
- {name:'blaze',logo:'/personal/experience/logos/blaze.webp',batch:'S24',
+ {name:'blaze',logo:'/personal/experience/logos/blaze.webp',badge:()=>ycBadge('S24'),
   role:['forward deployed engineering intern','stagiaire en ingénierie de déploiement'],dates:['apr – jun 2026','avr. – juin 2026']},
- {name:'venu',logo:'/personal/experience/logos/venu.webp',batch:'W21',
+ {name:'venu',logo:'/personal/experience/logos/venu.webp',badge:()=>ycBadge('W21'),
   role:['backend & AI engineering intern','stagiaire en développement backend et IA'],dates:['feb – apr 2026','févr. – avr. 2026']}
 ];
 const mark=(name,logo,style)=>`<a class="mark ${style}" href="${destinations[name]}" target="_blank" rel="noopener"><img src="${logo}" alt="">${name}</a>`;
@@ -697,7 +705,7 @@ function render(){
    main.innerHTML=title(labels[route])+'<ol class="timeline">'+jobs.map(job=>`
      <li><a class="job" href="${destinations[job.name]}" target="_blank" rel="noopener">
        <img class="job-logo${job.name==='phydata'?' phy':''}" src="${job.logo}" alt="">
-       <h2>${job.name}${job.batch?ycBadge(job.batch):''}</h2>
+       <h2>${job.name}${job.badge?.()??''}</h2>
        <p class="role">${T(...job.role)}</p>
        <span class="dates">${T(...job.dates)}</span>
      </a></li>`).join('')+'</ol>';
