@@ -136,7 +136,16 @@ a:hover,button:hover{color:var(--accent);text-decoration-color:currentColor}
 .timeline{--logo:44px;--space:30px;list-style:none;padding:0;margin:0;max-width:652px}
 .job{display:grid;grid-template-columns:var(--logo) 1fr auto;column-gap:18px;row-gap:3px;position:relative;align-items:center}
 .timeline>li+li{margin-top:var(--space)}
-.job:is(:hover,:focus-visible) h2{color:var(--accent)}
+.job[data-company="gutgutgoose"]{--day-color:#557600;--night-color:#d1f225}
+.job[data-company="phydata"]{--day-color:#365cc0;--night-color:#97baff}
+.job[data-company="marmy"]{--day-color:#c44300;--night-color:#ff8848}
+.job[data-company="blaze"]{--day-color:#8d6800;--night-color:#fff000}
+.job[data-company="venu"]{--day-color:#0873a3;--night-color:#64c6f4}
+.job h2{color:var(--ink);--job-color:var(--day-color,var(--accent))}
+[data-theme=night] .job h2{--job-color:var(--night-color,var(--accent))}
+.job:is(:focus-visible,:active) h2{color:var(--job-color)}
+@media(hover:hover){.job:hover h2{color:var(--job-color)}}
+@media(prefers-reduced-motion:no-preference){.job h2{transition:color .14s ease-out}}
 .job-logo{display:block;align-self:start;margin-top:2px;grid-row:1/3;width:var(--logo);height:var(--logo);border-radius:11px;box-shadow:0 0 0 1px #0d254313}
 .job-logo.phy{background:white;padding:5px}
 .job h2{display:flex;align-items:center;gap:8px;font-size:19px;line-height:1.3;font-weight:660;letter-spacing:-.04em}
@@ -707,7 +716,7 @@ function render(){
        </section>`);
  }else{
    main.innerHTML=title(labels[route])+'<ol class="timeline">'+jobs.map(job=>`
-     <li><a class="job" href="${destinations[job.name]}" target="_blank" rel="noopener">
+     <li><a class="job" data-company="${job.name}" href="${destinations[job.name]}" target="_blank" rel="noopener">
        <img class="job-logo${job.name==='phydata'?' phy':''}" src="${job.logo}" alt="">
        <h2>${job.name}${job.badge?.()??''}</h2>
        <p class="role">${T(...job.role)}</p>
